@@ -103,6 +103,7 @@
   flex-direction:column;
   gap:16px;
   padding:14px 16px 18px;
+  overflow-x:hidden;
   overflow-y:auto;
   overscroll-behavior:contain;
 }
@@ -261,9 +262,12 @@
 
 .verify-row{
   display:flex;
-  align-items:center;
+  flex-wrap:wrap;
+  align-items:flex-start;
   justify-content:space-between;
-  gap:10px;
+  gap:4px 10px;
+  width:100%;
+  min-width:0;
   padding:7px 9px;
   border:1px solid rgba(255,255,255,.08);
   border-radius:9px;
@@ -273,8 +277,23 @@
   line-height:1.35;
 }
 
-.verify-pass{color:#a9e76a;font-weight:900;white-space:nowrap}
-.verify-fail{color:#ff8c95;font-weight:900;white-space:nowrap}
+.verify-row > span:first-child{
+  flex:1 1 145px;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+
+.verify-row > span:last-child{
+  flex:0 1 auto;
+  min-width:0;
+  max-width:100%;
+  text-align:right;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+.verify-pass{color:#a9e76a;font-weight:900}
+.verify-fail{color:#ff8c95;font-weight:900}
 
 .verify-result{
   margin-top:6px;

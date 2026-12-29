@@ -11,7 +11,8 @@ Play credits only — no real money, ever. Sounds are generated in the browser; 
 ## Bundle tools
 
 - **Sound ON / Sound OFF** — one master switch. OFF silences all sound, including a sound already playing, and the choice is remembered.
-- **Diagnostic** — shows the current build, credits, bet, jackpot, sound setting, storage status, saved memory, cookie choice and viewport.
+- **Diagnostic** — shows the current build, credits, bet, jackpot, sound setting, storage status, saved memory, cookie choice and viewport, and carries the **Run full test** button.
+- **Full test** — checks the live payout cases, exact return, exact progressive odds, win/loss split, RNG weight fairness, storage, sound API, and controls on each machine.
 - **House papers** — the FCC receive-only notice, credits naming every maker, and the invitation-cookie choice.
 - **Math check** (Lucky Slots) — re-runs the four payout test cases and a fresh 200,000-spin return-to-player sample against the untouched payout logic.
 
@@ -31,14 +32,16 @@ TESTED BY SUNNY, Dec 29, 2026 (corrected the same day):
   - Randomness crypto-grade and unbiased.
   - The bundle's index.html machine is byte-identical in logic
     to the Captain's original: same weights, same paytable.
-  - FIVE SLOT and COOLCENTILIAN progressive tuning (AI Ricky build):
-    scatter weights retuned after Sunny's note so the pots no longer
-    rain. By full enumeration, the Five pot hits about 1 in 127,000
-    spins and the Coolcentilian pot about 1 in 93,000. A 300,000-spin
-    check of the new weights produced 4 Five jackpots (avg pot ~7,920)
-    and 2 Coolcentilian jackpots (avg pot ~16,715); play credits only.
-    Sunny's original 60,000-spin measurement of the pre-tune weights
-    was about every 205 and 309 spins, paying near 2,500% return.
+  - FIVE SLOT and COOLCENTILIAN balance pass (AI Ricky build):
+    paytables and scatter weights retuned after Sunny's note so the
+    pots no longer rain. Exact return at the 1-credit bet: Five 95.37%
+    and Coolcentilian 95.45%. Measured win/loss: Five about 22.6% wins
+    / 77.4% losses; Coolcentilian about 28.6% wins / 71.4% losses.
+    Progressive hit odds: Five about 1 in 123,000, Coolcentilian about
+    1 in 86,000. Lucky Slots stays unchanged at exactly 97.00% return
+    (about 11.7% wins / 88.3% losses). Play credits only. Sunny's
+    original 60,000-spin measurement of the pre-tune weights was about
+    every 205 and 309 spins, paying near 2,500% return.
 
 ## House paperwork
 
