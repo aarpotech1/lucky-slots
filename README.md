@@ -8,6 +8,17 @@ Three play-credit slot machines in one bundle. Open `index.html` in any browser 
 
 Play credits only — no real money, ever. Sounds are generated in the browser; there are no external audio files.
 
+## Bundle tools
+
+- **Sound ON / Sound OFF** — one master switch. OFF silences all sound, including a sound already playing, and the choice is remembered.
+- **Diagnostic** — shows the current build, credits, bet, jackpot, sound setting, storage status, saved memory, cookie choice and viewport.
+- **House papers** — the FCC receive-only notice, credits naming every maker, and the invitation-cookie choice.
+- **Math check** (Lucky Slots) — re-runs the four payout test cases and a fresh 200,000-spin return-to-player sample against the untouched payout logic.
+
+## Saved memory
+
+Each machine keeps its credits, current bet and (for the progressive machines) jackpot in your browser's local storage. The cookie banner offers one first-party invitation cookie; accepting sets `lucky_slots_invite`, declining leaves it unset. Nothing is sent off your device.
+
 ## The Captain's verified source
 
 The Captain's original single-file build remains untouched at `lucky-slots.html`.
@@ -22,6 +33,7 @@ TESTED BY SUNNY, Dec 29, 2026:
 - `CREDITS.txt`
 - `FCC-NOTICE.txt`
 - `COOKIE-CONSENT.txt`
+- `invite-SAMPLE.cookie`
 - `PROJECT-BRIEF.md`
 
 "Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"

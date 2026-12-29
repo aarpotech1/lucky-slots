@@ -1,0 +1,12 @@
+# LUCKY SLOTS INVITATION COOKIE — OFFERED, NEVER FORCED
+#
+# Accepting the cookie choice on any Lucky Slots bundle page sets one
+# first-party browser cookie for this site:
+#
+#   lucky_slots_invite=accepted; Max-Age=31536000; Path=/; SameSite=Lax
+#
+# Declining leaves the cookie unset and changes nothing about the games.
+# The game also remembers your choice and play credits locally in your
+# own browser; nothing is sent anywhere.
+#
+# — AARPOTECH

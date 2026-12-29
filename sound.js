@@ -1,6 +1,12 @@
 // Web Audio sound engine shared by the Lucky Slots bundle.
 // Every sound is generated in the browser; there are no external audio files.
 let audioCtx = null;
+let masterGain = null;
+let soundEnabled = true;
+
+try {
+  if (localStorage.getItem("luckySlotsSoundOn") === "0") soundEnabled = false;
+} catch (err) {}
 
 function getAudioContext(){
   if (audioCtx) return audioCtx;
@@ -12,6 +18,15 @@ function getAudioContext(){
     audioCtx = null;
   }
   return audioCtx;
+}
+
+function getOutput(ctx){
+  if (!masterGain){
+    masterGain = ctx.createGain();
+    masterGain.gain.value = soundEnabled ? 1 : 0;
+    masterGain.connect(ctx.destination);
+  }
+  return masterGain;
 }
 
 function unlockAudio(){
@@ -26,6 +41,7 @@ function unlockAudio(){
 }
 
 function playSound(schedule){
+  if (!soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
@@ -54,7 +70,7 @@ function tone(ctx, when, {freq, endFreq = null, dur, type = "sine", vol = 0.07, 
   gain.gain.setValueAtTime(0.0001, when);
   gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.0002), when + Math.min(attack, dur * 0.5));
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(getOutput(ctx));
   osc.start(when);
   osc.stop(end + 0.03);
 }
@@ -80,7 +96,7 @@ function noiseBurst(ctx, when, {dur = 0.12, vol = 0.05, type = "bandpass", freq 
   gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.0002), when + 0.012);
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
-  source.connect(filter).connect(gain).connect(ctx.destination);
+  source.connect(filter).connect(gain).connect(getOutput(ctx));
   source.start(when);
   source.stop(end + 0.02);
 }
@@ -88,6 +104,24 @@ function noiseBurst(ctx, when, {dur = 0.12, vol = 0.05, type = "bandpass", freq 
 const sound = {
   unlock(){
     unlockAudio();
+  },
+
+  setEnabled(on){
+    soundEnabled = !!on;
+    try {
+      localStorage.setItem("luckySlotsSoundOn", soundEnabled ? "1" : "0");
+    } catch (err) {}
+    const ctx = audioCtx;
+    if (ctx && masterGain){
+      try {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setValueAtTime(soundEnabled ? 1 : 0, ctx.currentTime);
+      } catch (err) {}
+    }
+  },
+
+  isEnabled(){
+    return soundEnabled;
   },
 
   click(){

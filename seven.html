@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#140910">
 <title>Coolcentilian — Lucky Slots Bundle</title>
 <link rel="stylesheet" href="line-slots.css">
+<link rel="stylesheet" href="house.css">
 </head>
 <body>
 <svg class="symbol-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -94,11 +95,14 @@
 </svg>
 
 <main class="stage" aria-labelledby="game-title">
-  <nav class="bundle-nav" aria-label="Lucky Slots bundle">
-    <a href="index.html">Lucky Slots <span>3 reels</span></a>
-    <a href="five.html">Five Slot <span>5 lines · progressive</span></a>
-    <a href="seven.html" aria-current="page">Coolcentilian <span>7 lines · progressive</span></a>
-  </nav>
+  <div class="bundle-bar">
+    <nav class="bundle-nav" aria-label="Lucky Slots bundle">
+      <a href="index.html">Lucky Slots <span>3 reels</span></a>
+      <a href="five.html">Five Slot <span>5 lines · progressive</span></a>
+      <a href="seven.html" aria-current="page">Coolcentilian <span>7 lines · progressive</span></a>
+    </nav>
+    <div class="bundle-tools"></div>
+  </div>
 
   <header class="masthead">
     <h1 id="game-title"><span class="title-lucky">Cool</span><span class="title-slots">centilian</span></h1>
@@ -220,7 +224,33 @@ const SYMBOL_ART = {
 };
 
 // ---------- State ----------
-let credits = 500, betIdx = 0, spinning = false, jackpot = CONFIG.jackpotSeed;
+const STORAGE_KEY = "coolcentilianState_v1";
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (!saved || !Number.isFinite(saved.credits) || !Number.isInteger(saved.betIdx) || saved.betIdx < 0 || saved.betIdx >= BETS.length) return null;
+    return saved;
+  } catch (err) {
+    return null;
+  }
+}
+
+const savedState = loadState();
+let credits = savedState ? Math.max(0, Math.floor(savedState.credits)) : 500;
+let betIdx = savedState ? savedState.betIdx : 0;
+let spinning = false;
+let jackpot = savedState && Number.isFinite(savedState.jackpot) && savedState.jackpot >= CONFIG.jackpotSeed
+  ? savedState.jackpot
+  : CONFIG.jackpotSeed;
+
+function saveState(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({credits, betIdx, jackpot}));
+  } catch (err) {}
+}
 
 // ---------- Core logic ----------
 function secureRandom(){
@@ -496,6 +526,7 @@ async function spin(){
 
   if (total > 0){
     credits += total;
+    saveState();
     for (let c = 0; c < CONFIG.reels; c++){
       for (let r = 0; r < 3; r++){
         const key = `${c}-${r}`;
@@ -516,6 +547,7 @@ async function spin(){
     render();
   } else {
     render();
+    saveState();
     if (credits < BETS[0]) sound.outOfCredits();
     if (credits >= BETS[0] && credits >= bet) setMessage("No win this spin.", "lose");
   }
@@ -526,6 +558,7 @@ function restart(){
   credits = 500;
   betIdx = 0;
   reelWindowEl.classList.remove("winning");
+  saveState();
   clearHighlights();
   for (let c = 0; c < CONFIG.reels; c++){
     const syms = [SYMBOLS[0], SYMBOLS[0], SYMBOLS[0]];
@@ -554,6 +587,7 @@ betBtns.forEach((btn, i) => {
   btn.addEventListener("click", () => {
     if (spinning) return;
     betIdx = i;
+    saveState();
     setMessage("Tap SPIN or press Space to play.", "info");
     render();
   });
@@ -561,6 +595,7 @@ betBtns.forEach((btn, i) => {
 
 document.addEventListener("keydown", e => {
   if (e.code !== "Space" || e.repeat) return;
+  if (document.querySelector("dialog[open]")) return;
   e.preventDefault();
   if (spinning) return;
   sound.unlock();
@@ -575,5 +610,6 @@ buildPaylines();
 render();
 if (!msgEl.textContent) setMessage("Tap SPIN or press Space to play.", "info");
 </script>
+<script src="house.js"></script>
 </body>
 </html>

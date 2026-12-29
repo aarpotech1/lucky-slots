@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#140910">
 <title>Lucky Slots</title>
+<link rel="stylesheet" href="house.css">
 <style>
   :root{
     color-scheme:dark;
@@ -745,11 +746,14 @@
 </svg>
 
 <main class="stage" aria-labelledby="game-title">
-  <nav class="bundle-nav" aria-label="Lucky Slots bundle">
-    <a href="index.html" aria-current="page">Lucky Slots <span>3 reels</span></a>
-    <a href="five.html">Five Slot <span>5 lines · progressive</span></a>
-    <a href="seven.html">Coolcentilian <span>7 lines · progressive</span></a>
-  </nav>
+  <div class="bundle-bar">
+    <nav class="bundle-nav" aria-label="Lucky Slots bundle">
+      <a href="index.html" aria-current="page">Lucky Slots <span>3 reels</span></a>
+      <a href="five.html">Five Slot <span>5 lines · progressive</span></a>
+      <a href="seven.html">Coolcentilian <span>7 lines · progressive</span></a>
+    </nav>
+    <div class="bundle-tools"></div>
+  </div>
 
   <header class="masthead">
     <h1 id="game-title"><span class="title-lucky">Lucky</span> <span class="title-slots">Slots</span></h1>
@@ -858,7 +862,30 @@ const SYMBOL_ART = {
 };
 
 // ---------- State ----------
-let credits = 500, betIdx = 0, spinning = false;
+const STORAGE_KEY = "luckySlotsState_v1";
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (!saved || !Number.isFinite(saved.credits) || !Number.isInteger(saved.betIdx) || saved.betIdx < 0 || saved.betIdx >= BETS.length) return null;
+    return saved;
+  } catch (err) {
+    return null;
+  }
+}
+
+const savedState = loadState();
+let credits = savedState ? Math.max(0, Math.floor(savedState.credits)) : 500;
+let betIdx = savedState ? savedState.betIdx : 0;
+let spinning = false;
+
+function saveState(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({credits, betIdx}));
+  } catch (err) {}
+}
 
 // ---------- Core logic ----------
 function secureRandom(){                     // unbiased float in [0,1)
@@ -895,6 +922,12 @@ const reelWindowEl = document.querySelector(".reel-window");
 
 // ---------- Sound (Web Audio, generated in the browser) ----------
 let audioCtx = null;
+let masterGain = null;
+let soundEnabled = true;
+
+try {
+  if (localStorage.getItem("luckySlotsSoundOn") === "0") soundEnabled = false;
+} catch (err) {}
 
 function getAudioContext(){
   if (audioCtx) return audioCtx;
@@ -906,6 +939,15 @@ function getAudioContext(){
     audioCtx = null;
   }
   return audioCtx;
+}
+
+function getOutput(ctx){
+  if (!masterGain){
+    masterGain = ctx.createGain();
+    masterGain.gain.value = soundEnabled ? 1 : 0;
+    masterGain.connect(ctx.destination);
+  }
+  return masterGain;
 }
 
 function unlockAudio(){
@@ -920,6 +962,7 @@ function unlockAudio(){
 }
 
 function playSound(schedule){
+  if (!soundEnabled) return;
   const ctx = getAudioContext();
   if (!ctx) return;
   try {
@@ -948,7 +991,7 @@ function tone(ctx, when, {freq, endFreq = null, dur, type = "sine", vol = 0.07, 
   gain.gain.setValueAtTime(0.0001, when);
   gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.0002), when + Math.min(attack, dur * 0.5));
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(getOutput(ctx));
   osc.start(when);
   osc.stop(end + 0.03);
 }
@@ -974,7 +1017,7 @@ function noiseBurst(ctx, when, {dur = 0.12, vol = 0.05, type = "bandpass", freq 
   gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.0002), when + 0.012);
   gain.gain.exponentialRampToValueAtTime(0.0001, end);
 
-  source.connect(filter).connect(gain).connect(ctx.destination);
+  source.connect(filter).connect(gain).connect(getOutput(ctx));
   source.start(when);
   source.stop(end + 0.02);
 }
@@ -982,6 +1025,24 @@ function noiseBurst(ctx, when, {dur = 0.12, vol = 0.05, type = "bandpass", freq 
 const sound = {
   unlock(){
     unlockAudio();
+  },
+
+  setEnabled(on){
+    soundEnabled = !!on;
+    try {
+      localStorage.setItem("luckySlotsSoundOn", soundEnabled ? "1" : "0");
+    } catch (err) {}
+    const ctx = audioCtx;
+    if (ctx && masterGain){
+      try {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setValueAtTime(soundEnabled ? 1 : 0, ctx.currentTime);
+      } catch (err) {}
+    }
+  },
+
+  isEnabled(){
+    return soundEnabled;
   },
 
   click(){
@@ -1191,6 +1252,7 @@ async function spin(){
 
   if (win){
     credits += win;
+    saveState();
     const allSame = result[0].s === result[1].s && result[1].s === result[2].s;
     const winning = allSame ? [0, 1, 2] : [0, 1];
     reelEls.forEach((el, i) => {
@@ -1211,6 +1273,7 @@ async function spin(){
     render();
   } else {
     render();
+    saveState();
     if (credits < BETS[0]) sound.outOfCredits();
     if (credits >= BETS[0] && credits >= bet){
       setMessage("No win this spin.", "lose");
@@ -1224,6 +1287,7 @@ function restart(){
   credits = 500;
   betIdx = 0;
   reelWindowEl.classList.remove("winning");
+  saveState();
   reelEls.forEach((el, i) => {
     el.classList.remove("win", "stopped", "spinning", "dimmed");
     setReelFace(el, SYMBOLS[0]);
@@ -1249,6 +1313,7 @@ betBtns.forEach((btn, i) => {
   btn.addEventListener("click", () => {
     if (spinning) return;
     betIdx = i;
+    saveState();
     setMessage("Tap SPIN or press Space to play.", "info");
     render();
   });
@@ -1256,6 +1321,7 @@ betBtns.forEach((btn, i) => {
 
 document.addEventListener("keydown", e => {
   if (e.code !== "Space" || e.repeat) return;
+  if (document.querySelector("dialog[open]")) return;
   e.preventDefault();
   if (spinning) return;
   sound.unlock();
@@ -1272,5 +1338,7 @@ reelEls.forEach((el, i) => {
 render();
 if (!msgEl.textContent) setMessage("Tap SPIN or press Space to play.", "info");
 </script>
+<script src="house.js"></script>
+<script src="verifier.js"></script>
 </body>
 </html>
