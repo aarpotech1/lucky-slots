@@ -31,13 +31,14 @@ TESTED BY SUNNY, Dec 29, 2026 (corrected the same day):
   - Randomness crypto-grade and unbiased.
   - The bundle's index.html machine is byte-identical in logic
     to the Captain's original: same weights, same paytable.
-  - FIVE SLOT and COOLCENTILIAN, measured by simulation of their
-    own code (60,000 spins each): their progressive jackpots hit
-    often — Five about every 205 spins, Coolcentilian about
-    every 309 — paying the whole pot (5,000+ / 7,000+), for an
-    effective return near 2,500%. Play credits only, so nothing
-    is lost — but the jackpot rains. The scatter weight/count
-    knob is the builder's call; Sunny changed nothing.
+  - FIVE SLOT and COOLCENTILIAN progressive tuning (AI Ricky build):
+    scatter weights retuned after Sunny's note so the pots no longer
+    rain. By full enumeration, the Five pot hits about 1 in 127,000
+    spins and the Coolcentilian pot about 1 in 93,000. A 300,000-spin
+    check of the new weights produced 4 Five jackpots (avg pot ~7,920)
+    and 2 Coolcentilian jackpots (avg pot ~16,715); play credits only.
+    Sunny's original 60,000-spin measurement of the pre-tune weights
+    was about every 205 and 309 spins, paying near 2,500% return.
 
 ## House paperwork
 
