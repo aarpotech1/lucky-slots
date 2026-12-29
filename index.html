@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140910">
+<title>Lucky Slots</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#10070d;
+    --cream:#fff7e8;
+    --muted:#cbb8ae;
+    --gold:#ffcf5c;
+    --gold-soft:#ffe08a;
+    --gold-deep:#b77a14;
+    --win:#ffe66d;
+    --line:rgba(255,207,92,.28);
+  }
+
+  *{box-sizing:border-box}
+
+  html{min-height:100%}
+
+  body{
+    margin:0;
+    min-height:100dvh;
+    padding:max(18px,env(safe-area-inset-top)) 14px max(26px,env(safe-area-inset-bottom));
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    background:
+      radial-gradient(circle at 50% -10%,rgba(230,57,70,.3),transparent 42%),
+      radial-gradient(circle at 12% 72%,rgba(255,207,92,.09),transparent 36%),
+      radial-gradient(circle at 88% 86%,rgba(170,28,60,.2),transparent 38%),
+      linear-gradient(180deg,#1b0b15 0%,var(--bg) 55%,#090409 100%);
+    background-attachment:fixed;
+    color:var(--cream);
+    font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+
+  button{font:inherit}
+
+  button:focus-visible{
+    outline:3px solid #fff6d8;
+    outline-offset:3px;
+  }
+
+  .machine{
+    width:min(100%,520px);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .masthead{text-align:center;padding-top:2px}
+
+  .kicker{
+    margin:0 0 5px;
+    color:var(--gold);
+    font-size:.66rem;
+    font-weight:900;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    opacity:.88;
+  }
+
+  h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:clamp(2.45rem,11vw,3.65rem);
+    line-height:.95;
+    letter-spacing:.02em;
+    text-shadow:0 3px 0 #6d0d1d,0 8px 18px rgba(0,0,0,.6);
+  }
+
+  .title-lucky{color:#ffd76a}
+  .title-slots{color:#ff6b75}
+
+  .subtitle{
+    margin:9px 0 0;
+    color:var(--muted);
+    font-size:.8rem;
+    letter-spacing:.03em;
+  }
+
+  .meter{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:linear-gradient(180deg,rgba(255,207,92,.14),rgba(255,207,92,.04));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.24);
+  }
+
+  .meter-cell{text-align:center}
+  .meter-cell + .meter-cell{border-left:1px solid rgba(255,207,92,.2)}
+
+  .meter-label{
+    display:block;
+    color:var(--gold);
+    font-size:.64rem;
+    font-weight:900;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+  }
+
+  .meter-value{
+    display:block;
+    margin-top:2px;
+    color:#fff;
+    font-size:1.62rem;
+    font-variant-numeric:tabular-nums;
+    font-weight:900;
+    line-height:1.1;
+  }
+
+  .cabinet{
+    position:relative;
+    padding:13px 13px 10px;
+    border:2px solid var(--gold-deep);
+    border-radius:24px;
+    background:linear-gradient(180deg,#3a1220 0%,#1b0911 54%,#2b0d17 100%);
+    box-shadow:0 0 0 4px rgba(255,207,92,.07),0 20px 42px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
+  }
+
+  .cabinet-lights{
+    display:flex;
+    justify-content:center;
+    gap:11px;
+    margin-bottom:10px;
+  }
+
+  .cabinet-lights span{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff6c2,#ffcf5c 46%,#a35f0a);
+    box-shadow:0 0 11px rgba(255,207,92,.8);
+  }
+
+  .reels{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
+    padding:9px;
+    border:1px solid rgba(255,207,92,.3);
+    border-radius:16px;
+    background:#12060b;
+    box-shadow:inset 0 5px 16px rgba(0,0,0,.85);
+  }
+
+  .reel-frame{
+    padding:4px;
+    border-radius:14px;
+    background:linear-gradient(180deg,#ffd97a,#b97b15 46%,#6d4509);
+    box-shadow:0 4px 0 #4a2d05,inset 0 1px 0 rgba(255,255,255,.55);
+  }
+
+  .reel{
+    display:grid;
+    place-items:center;
+    width:100%;
+    aspect-ratio:1 / 1.2;
+    overflow:hidden;
+    border-radius:11px;
+    background:linear-gradient(180deg,#fffdf7,#eee9dc);
+    box-shadow:inset 0 10px 18px rgba(0,0,0,.22),inset 0 -10px 18px rgba(0,0,0,.16);
+    color:#1c1014;
+    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    font-size:clamp(2.85rem,13vw,4.6rem);
+    line-height:1;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+
+  .reel.spinning{animation:reelSpin .16s linear infinite}
+  .reel.stopped{animation:reelStop .24s cubic-bezier(.2,1.5,.4,1)}
+  .reel.win{animation:winPulse .55s ease-in-out 4}
+
+  @keyframes reelSpin{
+    0%{transform:translateY(-3px);filter:blur(.6px)}
+    50%{transform:translateY(3px);filter:blur(2px)}
+    100%{transform:translateY(-3px);filter:blur(.6px)}
+  }
+
+  @keyframes reelStop{
+    0%{transform:translateY(-12px)}
+    62%{transform:translateY(3px)}
+    100%{transform:translateY(0)}
+  }
+
+  @keyframes winPulse{
+    0%,100%{transform:scale(1);background:linear-gradient(180deg,#fffdf7,#eee9dc)}
+    50%{transform:scale(1.06);background:#ffe66d;box-shadow:inset 0 0 18px rgba(120,70,0,.25),0 0 24px rgba(255,230,109,.65)}
+  }
+
+  .message{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:2.7em;
+    margin-top:5px;
+    padding:4px 8px;
+    color:var(--muted);
+    font-size:.95rem;
+    font-weight:800;
+    line-height:1.25;
+    text-align:center;
+  }
+
+  .message[data-tone="win"]{
+    color:var(--win);
+    text-shadow:0 0 16px rgba(255,230,109,.45);
+  }
+
+  .message[data-tone="warn"]{color:#ffb86b}
+  .message[data-tone="lose"]{color:#ff9aa2}
+
+  .controls{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .bet-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 10px;
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:15px;
+    background:rgba(255,255,255,.035);
+  }
+
+  .bet-label{
+    min-width:2.35rem;
+    color:var(--gold);
+    font-size:.66rem;
+    font-weight:900;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+  }
+
+  .bet-options{
+    flex:1;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;
+  }
+
+  .bet-btn{
+    min-height:44px;
+    padding:0 4px;
+    border:1px solid rgba(255,207,92,.3);
+    border-radius:11px;
+    background:linear-gradient(180deg,#2c1621,#190b12);
+    color:var(--cream);
+    font-size:1rem;
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
+    cursor:pointer;
+    transition:transform .14s ease,border-color .14s ease,background .14s ease,color .14s ease;
+  }
+
+  .bet-btn:hover:not(:disabled){
+    border-color:var(--gold);
+    transform:translateY(-1px);
+  }
+
+  .bet-btn[aria-pressed="true"]{
+    border-color:#ffeab0;
+    background:linear-gradient(180deg,#ffdf82,#e5a72f);
+    color:#2a1606;
+    box-shadow:0 0 0 2px rgba(255,207,92,.2),inset 0 1px 0 rgba(255,255,255,.6);
+  }
+
+  .bet-btn:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+    transform:none;
+  }
+
+  .spin-btn{
+    position:relative;
+    width:100%;
+    min-height:64px;
+    padding:10px 16px;
+    border:0;
+    border-radius:18px;
+    background:linear-gradient(180deg,#ff5a66,#d61f35 55%,#a81225);
+    color:#fff;
+    font-size:1.42rem;
+    font-weight:900;
+    letter-spacing:.16em;
+    cursor:pointer;
+    box-shadow:0 6px 0 #6e0b18,0 12px 24px rgba(230,57,70,.35),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .08s ease,box-shadow .08s ease,filter .15s ease;
+  }
+
+  .spin-btn:hover:not(:disabled){filter:brightness(1.08)}
+
+  .spin-btn:active:not(:disabled){
+    transform:translateY(4px);
+    box-shadow:0 2px 0 #6e0b18,0 5px 10px rgba(230,57,70,.28),inset 0 1px 0 rgba(255,255,255,.25);
+  }
+
+  .spin-btn:disabled{
+    cursor:not-allowed;
+    filter:saturate(.45) brightness(.75);
+    box-shadow:0 4px 0 #4a0b14;
+    transform:translateY(2px);
+  }
+
+  .spin-key{
+    display:inline-block;
+    margin-left:8px;
+    padding:2px 7px;
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:6px;
+    background:rgba(0,0,0,.24);
+    color:#ffe9e9;
+    font-size:.62rem;
+    font-weight:800;
+    letter-spacing:.08em;
+    vertical-align:middle;
+  }
+
+  .restart-btn{
+    width:100%;
+    min-height:48px;
+    padding:8px 16px;
+    border:1px solid rgba(255,207,92,.55);
+    border-radius:14px;
+    background:linear-gradient(180deg,#fff0c1,#f2c55c);
+    color:#2b1705;
+    font-size:.95rem;
+    font-weight:900;
+    cursor:pointer;
+    box-shadow:0 4px 0 #9b6a19;
+    transition:transform .08s ease,box-shadow .08s ease;
+  }
+
+  .restart-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9b6a19}
+  .restart-btn[hidden]{display:none}
+
+  .paytable-card{
+    padding:14px 14px 12px;
+    border:1px solid rgba(255,207,92,.24);
+    border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+  }
+
+  .paytable-heading{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:6px;
+  }
+
+  .paytable-heading h2{
+    margin:0;
+    color:var(--gold);
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:1.12rem;
+    letter-spacing:.04em;
+  }
+
+  .paytable-heading span{
+    color:var(--muted);
+    font-size:.66rem;
+    text-align:right;
+  }
+
+  .paytable{
+    width:100%;
+    border-collapse:collapse;
+  }
+
+  .paytable th{
+    padding:4px 6px 6px;
+    border-bottom:1px solid rgba(255,207,92,.18);
+    color:var(--muted);
+    font-size:.61rem;
+    font-weight:900;
+    letter-spacing:.14em;
+    text-align:left;
+    text-transform:uppercase;
+  }
+
+  .paytable th:last-child,
+  .paytable td:last-child{text-align:right}
+
+  .paytable td{
+    padding:5px 6px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+    font-size:.94rem;
+    vertical-align:middle;
+  }
+
+  .paytable tr:last-child td{border-bottom:0}
+
+  .paytable .combo{
+    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+    font-size:1.13rem;
+    letter-spacing:.08em;
+    white-space:nowrap;
+  }
+
+  .paytable .pay{
+    color:var(--gold-soft);
+    font-weight:900;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+
+  .paytable-note{
+    margin:8px 2px 0;
+    color:var(--muted);
+    font-size:.67rem;
+    line-height:1.4;
+  }
+
+  .footnote{
+    margin:0;
+    color:rgba(255,247,232,.55);
+    font-size:.67rem;
+    letter-spacing:.04em;
+    text-align:center;
+  }
+
+  @media (max-width:360px){
+    body{padding-left:10px;padding-right:10px}
+    .machine{gap:11px}
+    .cabinet{padding-left:10px;padding-right:10px}
+    .reels{gap:7px;padding:7px}
+    .reel-frame{padding:3px;border-radius:11px}
+    .reel{border-radius:9px}
+    .bet-row{gap:7px;padding:8px}
+    .bet-options{gap:6px}
+    .spin-key{display:none}
+    .paytable-card{padding-left:11px;padding-right:11px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .reel.spinning{animation:none;filter:blur(1.2px)}
+    .reel.stopped{animation:none}
+    .reel.win{animation:none;background:#ffe66d;box-shadow:inset 0 0 18px rgba(120,70,0,.25),0 0 0 3px rgba(255,230,109,.5)}
+    .bet-btn,.spin-btn,.restart-btn{transition:none}
+  }
+</style>
+</head>
+<body>
+<main class="machine" aria-labelledby="game-title">
+  <header class="masthead">
+    <p class="kicker">Play credits only</p>
+    <h1 id="game-title"><span class="title-lucky">Lucky</span> <span class="title-slots">Slots</span></h1>
+    <p class="subtitle">Three reels. Six symbols. One lucky pull.</p>
+  </header>
+
+  <section class="meter" aria-label="Game status">
+    <div class="meter-cell">
+      <span class="meter-label">Credits</span>
+      <strong id="credits" class="meter-value">500</strong>
+    </div>
+    <div class="meter-cell">
+      <span class="meter-label">Current bet</span>
+      <strong id="bet" class="meter-value">1</strong>
+    </div>
+  </section>
+
+  <section class="cabinet" aria-label="Slot machine">
+    <div class="cabinet-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div id="reels" class="reels" role="group" aria-label="Slot reels">
+      <div class="reel-frame"><div class="reel" id="reel-0" role="img" aria-label="Reel 1: cherry">🍒</div></div>
+      <div class="reel-frame"><div class="reel" id="reel-1" role="img" aria-label="Reel 2: cherry">🍒</div></div>
+      <div class="reel-frame"><div class="reel" id="reel-2" role="img" aria-label="Reel 3: cherry">🍒</div></div>
+    </div>
+    <div id="msg" class="message" role="status" aria-live="polite" data-tone="info"></div>
+  </section>
+
+  <section class="controls" aria-label="Game controls">
+    <div class="bet-row">
+      <span class="bet-label" id="bet-label">Bet</span>
+      <div class="bet-options" role="group" aria-labelledby="bet-label">
+        <button class="bet-btn" type="button" data-bet="0" aria-pressed="true">1</button>
+        <button class="bet-btn" type="button" data-bet="1" aria-pressed="false">5</button>
+        <button class="bet-btn" type="button" data-bet="2" aria-pressed="false">10</button>
+        <button class="bet-btn" type="button" data-bet="3" aria-pressed="false">25</button>
+      </div>
+    </div>
+    <button id="spin" class="spin-btn" type="button">SPIN <span class="spin-key" aria-hidden="true">Space</span></button>
+    <button id="restart" class="restart-btn" type="button" hidden>Restart with 500 credits</button>
+  </section>
+
+  <section class="paytable-card" aria-labelledby="paytable-title">
+    <div class="paytable-heading">
+      <h2 id="paytable-title">Paytable</h2>
+      <span>Multiplier × your bet</span>
+    </div>
+    <table id="paytable" class="paytable">
+      <thead>
+        <tr><th scope="col">Symbols</th><th scope="col">Pays</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p class="paytable-note">Three matching symbols pay the multiplier shown. A cherry pair pays when the first two reels show cherries.</p>
+  </section>
+
+  <p class="footnote">Play credits only. No real money, ever.</p>
+</main>
+
+<script>
+// ---------- Config ----------
+const SYMBOLS = [
+  {s:"🍒", weight:30, pay:8},
+  {s:"🍋", weight:25, pay:15},
+  {s:"🔔", weight:20, pay:30},
+  {s:"🍉", weight:15, pay:50},
+  {s:"⭐", weight:7,  pay:120},
+  {s:"7️⃣", weight:3,  pay:250},
+];
+const CHERRY_PAIR_PAY = 1;          // first two reels cherries, third not
+const BETS = [1,5,10,25];
+const TOTAL_WEIGHT = SYMBOLS.reduce((a,x)=>a+x.weight,0);
+
+// ---------- State ----------
+let credits = 500, betIdx = 0, spinning = false;
+
+// ---------- Core logic ----------
+function secureRandom(){                     // unbiased float in [0,1)
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2**32;
+}
+function pickSymbol(){
+  let r = secureRandom() * TOTAL_WEIGHT;
+  for (const sym of SYMBOLS){ if ((r -= sym.weight) < 0) return sym; }
+  return SYMBOLS[0];
+}
+function evaluate(result, bet){              // returns payout multiplier * bet
+  const [a,b,c] = result;
+  if (a.s===b.s && b.s===c.s) return a.pay * bet;
+  if (a.s==="🍒" && b.s==="🍒") return CHERRY_PAIR_PAY * bet;
+  return 0;
+}
+function simulate(n=1e6){                    // check RTP in the console: simulate()
+  let paid=0;
+  for(let i=0;i<n;i++) paid += evaluate([pickSymbol(),pickSymbol(),pickSymbol()],1);
+  return (paid/n*100).toFixed(2)+"% RTP";
+}
+
+// ---------- UI ----------
+const $ = id => document.getElementById(id);
+const reelEls = [...document.querySelectorAll(".reel")];
+const betBtns = [...document.querySelectorAll(".bet-btn")];
+const spinBtn = $("spin");
+const restartBtn = $("restart");
+const msgEl = $("msg");
+
+function setMessage(text, tone = "info"){
+  msgEl.textContent = text;
+  msgEl.dataset.tone = tone;
+}
+
+function setReelLabel(el, index, sym){
+  el.setAttribute("aria-label", `Reel ${index + 1}: ${sym.s}`);
+}
+
+function render(){
+  const bet = BETS[betIdx];
+  $("credits").textContent = credits;
+  $("bet").textContent = bet;
+  spinBtn.disabled = spinning || credits < bet;
+
+  betBtns.forEach((btn, i) => {
+    btn.disabled = spinning;
+    btn.setAttribute("aria-pressed", String(i === betIdx));
+  });
+
+  const out = !spinning && credits < BETS[0];
+  restartBtn.hidden = !out;
+
+  if (!spinning){
+    if (out){
+      setMessage("Out of credits. Restart to play again.", "lose");
+    } else if (credits < bet){
+      setMessage("Not enough credits for this bet. Choose a lower bet.", "warn");
+    }
+  }
+}
+
+function buildPaytable(){
+  const body = $("paytable").querySelector("tbody");
+  body.replaceChildren();
+
+  SYMBOLS.slice().reverse().forEach(sym => {
+    const row = document.createElement("tr");
+    const combo = document.createElement("td");
+    const pay = document.createElement("td");
+    combo.className = "combo";
+    combo.textContent = `${sym.s}${sym.s}${sym.s}`;
+    pay.className = "pay";
+    pay.textContent = `×${sym.pay}`;
+    row.append(combo, pay);
+    body.append(row);
+  });
+
+  const pairRow = document.createElement("tr");
+  const pairCombo = document.createElement("td");
+  const pairPay = document.createElement("td");
+  pairCombo.className = "combo";
+  pairCombo.textContent = "🍒🍒 + any";
+  pairPay.className = "pay";
+  pairPay.textContent = `×${CHERRY_PAIR_PAY}`;
+  pairRow.append(pairCombo, pairPay);
+  body.append(pairRow);
+}
+
+function animateReel(el, finalSym, duration, index){
+  return new Promise(resolve => {
+    const symbols = SYMBOLS.map(x => x.s);
+    let last = null;
+    const t0 = performance.now();
+
+    el.classList.remove("win", "stopped");
+    el.classList.add("spinning");
+    el.setAttribute("aria-label", `Reel ${index + 1}: spinning`);
+
+    (function tick(now){
+      if (now - t0 < duration){
+        let next = symbols[Math.floor(Math.random() * symbols.length)];
+        if (next === last) next = symbols[(symbols.indexOf(next) + 1) % symbols.length];
+        el.textContent = next;
+        last = next;
+        setTimeout(() => requestAnimationFrame(tick), 60);
+      } else {
+        el.textContent = finalSym.s;
+        el.classList.remove("spinning");
+        el.classList.add("stopped");
+        setReelLabel(el, index, finalSym);
+        resolve();
+      }
+    })(t0);
+  });
+}
+
+async function spin(){
+  const bet = BETS[betIdx];
+  if (spinning || credits < bet) return;
+
+  spinning = true;
+  credits -= bet;
+  setMessage("", "info");
+  reelEls.forEach(e => e.classList.remove("win", "stopped"));
+  render();
+
+  const result = [pickSymbol(), pickSymbol(), pickSymbol()];  // outcome decided first
+  await Promise.all(reelEls.map((el, i) => animateReel(el, result[i], 800 + i * 500, i)));
+
+  const win = evaluate(result, bet);
+  spinning = false;
+
+  if (win){
+    credits += win;
+    reelEls.forEach(e => e.classList.add("win"));
+    setMessage(win === 250 * bet ? `Jackpot! You win ${win} credits!` : `You win ${win} credits!`, "win");
+    render();
+  } else {
+    render();
+    if (credits >= BETS[0] && credits >= bet){
+      setMessage("No win this spin. Try again.", "lose");
+    }
+  }
+}
+
+function restart(){
+  if (spinning) return;
+
+  credits = 500;
+  betIdx = 0;
+  reelEls.forEach((el, i) => {
+    el.classList.remove("win", "stopped", "spinning");
+    el.textContent = SYMBOLS[0].s;
+    setReelLabel(el, i, SYMBOLS[0]);
+  });
+  setMessage("Fresh start — 500 play credits.", "info");
+  render();
+}
+
+spinBtn.addEventListener("click", spin);
+restartBtn.addEventListener("click", restart);
+
+betBtns.forEach((btn, i) => {
+  btn.addEventListener("click", () => {
+    if (spinning) return;
+    betIdx = i;
+    setMessage("", "info");
+    render();
+  });
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space" || e.repeat) return;
+  e.preventDefault();
+  if (spinning) return;
+  if (credits < BETS[0]) restart();
+  else spin();
+});
+
+buildPaytable();
+reelEls.forEach((el, i) => setReelLabel(el, i, SYMBOLS[0]));
+render();
+if (!msgEl.textContent) setMessage("Press SPIN or hit Space to play.", "info");
+</script>
+</body>
+</html>
