@@ -75,3 +75,16 @@ FINAL BALANCE PASS, AI RICKY, Dec 29, 2026:
     of about 22.6%/77.4% and 28.6%/71.4%. The full test in each
     machine reports these exact figures and rechecks the live
     evaluator, RNG weights, storage, sound API and controls.
+
+FIXED BUILD, RE-TESTED BY SUNNY, Dec 29, 2026 (200,000 spins of
+each machine's own code):
+  - FIVE ALIVE: 92.9% total return; line pays 86.4%; progressive
+    jackpot 2 hits in 200,000 spins.
+  - COOLCENTILIAN: line pays 80.3% — the open knob from the
+    last report is FIXED (was about 145%). Total return in this
+    sample 100.1%, and the record says why: 4 jackpots hit in
+    the sample against about 2 expected at her rate, each
+    paying 7,000+. That is jackpot luck in the sample, not a
+    paytable leak; the lines — the part that was broken — are
+    sound. Diagnostics and verifier aboard; the machines carry
+    the house integrity kit.
