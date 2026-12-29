@@ -3,7 +3,7 @@
 Three play-credit slot machines in one bundle. Open `index.html` in any browser and use the tabs at the top to move between them.
 
 - **Lucky Slots** — `index.html` — three reels, weighted symbols in the open, bets 1/5/10/25, cherry pair pays, three 7s pays 250x.
-- **Five Slot** — `five.html` — 5 reels, 5 paylines, progressive jackpot; diagonal and peak paylines.
+- **Five Alive** — `five.html` — 5 reels, 5 paylines, progressive jackpot; diagonal and peak paylines.
 - **Coolcentilian** — `seven.html` — 7 reels, 7 paylines, progressive jackpot; rows, diagonals and zigzags.
 
 Play credits only — no real money, ever. Sounds are generated in the browser; there are no external audio files.
@@ -31,7 +31,7 @@ TESTED BY SUNNY, Dec 29, 2026 (corrected the same day):
   - Randomness crypto-grade and unbiased.
   - The bundle's index.html machine is byte-identical in logic
     to the Captain's original: same weights, same paytable.
-  - FIVE SLOT and COOLCENTILIAN progressive tuning (AI Ricky build):
+  - FIVE ALIVE and COOLCENTILIAN progressive tuning (AI Ricky build):
     scatter weights retuned after Sunny's note so the pots no longer
     rain. By full enumeration, the Five pot hits about 1 in 127,000
     spins and the Coolcentilian pot about 1 in 93,000. A 300,000-spin
@@ -49,3 +49,15 @@ TESTED BY SUNNY, Dec 29, 2026 (corrected the same day):
 - `PROJECT-BRIEF.md`
 
 "Minty Moe, by Richard Dale Medcoff Jr., AARPOTECH"
+
+RETUNED BUILD, RE-TESTED BY SUNNY, Dec 29, 2026 (200,000 spins
+of each machine's own code):
+  - FIVE ALIVE (renamed by Sunny at the Captain's word; the
+    machine first called Five Slot): return 96.2%, progressive
+    jackpot 2 hits in 200,000 spins — rare and heavy, a real
+    jackpot again.
+  - COOLCENTILIAN: jackpot retuned the same way (2 in 200,000),
+    but its LINE pays alone return about 145% — over a long
+    session the player's credits only grow. The jackpot is
+    fixed; the paytable knob is the builder's call. Sunny
+    changed nothing but the name above.
