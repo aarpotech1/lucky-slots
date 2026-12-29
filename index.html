@@ -10,7 +10,7 @@
     color-scheme:dark;
     --bg:#10070d;
     --cream:#fff7e8;
-    --muted:#cbb8ae;
+    --muted:#cdbbb0;
     --gold:#ffcf5c;
     --gold-soft:#ffe08a;
     --gold-deep:#b77a14;
@@ -25,14 +25,14 @@
   body{
     margin:0;
     min-height:100dvh;
-    padding:max(18px,env(safe-area-inset-top)) 14px max(26px,env(safe-area-inset-bottom));
+    padding:max(12px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));
     display:flex;
     justify-content:center;
     align-items:flex-start;
     background:
-      radial-gradient(circle at 50% -10%,rgba(230,57,70,.3),transparent 42%),
-      radial-gradient(circle at 12% 72%,rgba(255,207,92,.09),transparent 36%),
-      radial-gradient(circle at 88% 86%,rgba(170,28,60,.2),transparent 38%),
+      radial-gradient(circle at 50% -10%,rgba(230,57,70,.28),transparent 42%),
+      radial-gradient(circle at 10% 70%,rgba(255,207,92,.08),transparent 36%),
+      radial-gradient(circle at 90% 88%,rgba(170,28,60,.2),transparent 38%),
       linear-gradient(180deg,#1b0b15 0%,var(--bg) 55%,#090409 100%);
     background-attachment:fixed;
     color:var(--cream);
@@ -46,29 +46,79 @@
     outline-offset:3px;
   }
 
-  .machine{
-    width:min(100%,520px);
+  .symbol-sprite{
+    position:absolute;
+    width:0;
+    height:0;
+    overflow:hidden;
+    pointer-events:none;
+  }
+
+  .symbol-svg{
+    display:block;
+    width:100%;
+    height:100%;
+    overflow:visible;
+  }
+
+  .stage{
+    width:min(100%,1040px);
     display:flex;
     flex-direction:column;
-    gap:14px;
+    gap:12px;
   }
 
-  .masthead{text-align:center;padding-top:2px}
+  .bundle-nav{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    padding:5px;
+    border:1px solid rgba(255,207,92,.22);
+    border-radius:16px;
+    background:rgba(8,3,6,.5);
+    box-shadow:inset 0 2px 8px rgba(0,0,0,.35);
+  }
 
-  .kicker{
-    margin:0 0 5px;
-    color:var(--gold);
-    font-size:.66rem;
+  .bundle-nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    min-height:48px;
+    padding:5px 4px;
+    border:1px solid transparent;
+    border-radius:11px;
+    color:var(--muted);
+    font-size:.78rem;
     font-weight:900;
-    letter-spacing:.24em;
-    text-transform:uppercase;
-    opacity:.88;
+    line-height:1.1;
+    text-align:center;
+    text-decoration:none;
   }
+
+  .bundle-nav a span{
+    font-size:.57rem;
+    font-weight:700;
+    letter-spacing:.03em;
+    opacity:.8;
+  }
+
+  .bundle-nav a[aria-current="page"]{
+    border-color:#ffeab0;
+    background:linear-gradient(180deg,#ffdf82,#e5a72f);
+    color:#2a1606;
+    box-shadow:0 2px 0 #9b6a19;
+  }
+
+  .bundle-nav a[aria-current="page"] span{opacity:.78}
+
+  .masthead{text-align:center}
 
   h1{
     margin:0;
     font-family:Georgia,"Times New Roman",serif;
-    font-size:clamp(2.45rem,11vw,3.65rem);
+    font-size:clamp(2.55rem,11vw,3.55rem);
     line-height:.95;
     letter-spacing:.02em;
     text-shadow:0 3px 0 #6d0d1d,0 8px 18px rgba(0,0,0,.6);
@@ -78,20 +128,81 @@
   .title-slots{color:#ff6b75}
 
   .subtitle{
-    margin:9px 0 0;
+    margin:8px 0 0;
     color:var(--muted);
     font-size:.8rem;
     letter-spacing:.03em;
   }
 
+  .layout{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .play-column,
+  .side-column{
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    min-width:0;
+  }
+
+  .play-column{display:flex;flex-direction:column}
+
+  .side-column{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .cabinet{
+    position:relative;
+    padding:11px 13px 14px;
+    border:2px solid var(--gold-deep);
+    border-radius:26px;
+    background:linear-gradient(180deg,#3a1220 0%,#1b0911 52%,#2b0d17 100%);
+    box-shadow:0 0 0 4px rgba(255,207,92,.07),0 22px 46px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.16);
+  }
+
+  .marquee{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:6px;
+    height:10px;
+    margin:0 4px 9px;
+  }
+
+  .marquee span{
+    width:8px;
+    height:8px;
+    flex:0 0 auto;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff6c2,#ffcf5c 48%,#8f4e08);
+    box-shadow:0 0 8px rgba(255,207,92,.75);
+    animation:bulbGlow 1.8s ease-in-out infinite;
+  }
+
+  .marquee span:nth-child(2n){animation-delay:.25s}
+  .marquee span:nth-child(3n){animation-delay:.55s}
+  .marquee span:nth-child(4n){animation-delay:.8s}
+  .cabinet.is-spinning .marquee span{animation-duration:.7s}
+
+  @keyframes bulbGlow{
+    0%,100%{opacity:.55;transform:scale(.9)}
+    50%{opacity:1;transform:scale(1.08);box-shadow:0 0 13px rgba(255,207,92,.95)}
+  }
+
   .meter{
     display:grid;
-    grid-template-columns:1fr 1fr;
-    padding:10px 12px;
+    grid-template-columns:1.25fr 1fr;
+    margin-bottom:10px;
+    padding:9px 10px;
     border:1px solid var(--line);
-    border-radius:15px;
-    background:linear-gradient(180deg,rgba(255,207,92,.14),rgba(255,207,92,.04));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.24);
+    border-radius:14px;
+    background:linear-gradient(180deg,rgba(8,3,6,.62),rgba(255,207,92,.05));
+    box-shadow:inset 0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
   }
 
   .meter-cell{text-align:center}
@@ -100,9 +211,9 @@
   .meter-label{
     display:block;
     color:var(--gold);
-    font-size:.64rem;
+    font-size:.7rem;
     font-weight:900;
-    letter-spacing:.17em;
+    letter-spacing:.12em;
     text-transform:uppercase;
   }
 
@@ -110,79 +221,122 @@
     display:block;
     margin-top:2px;
     color:#fff;
-    font-size:1.62rem;
+    font-size:1.9rem;
     font-variant-numeric:tabular-nums;
     font-weight:900;
-    line-height:1.1;
+    line-height:1.08;
   }
 
-  .cabinet{
+  .meter-cell.bet .meter-value{
+    color:var(--gold-soft);
+    font-size:1.55rem;
+    padding-top:.18rem;
+  }
+
+  .reel-window{
     position:relative;
-    padding:13px 13px 10px;
-    border:2px solid var(--gold-deep);
-    border-radius:24px;
-    background:linear-gradient(180deg,#3a1220 0%,#1b0911 54%,#2b0d17 100%);
-    box-shadow:0 0 0 4px rgba(255,207,92,.07),0 20px 42px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
+    padding:0 15px;
+    margin-bottom:8px;
   }
 
-  .cabinet-lights{
-    display:flex;
-    justify-content:center;
-    gap:11px;
-    margin-bottom:10px;
+  .payline-mark{
+    position:absolute;
+    top:50%;
+    z-index:7;
+    width:0;
+    height:0;
+    border-top:9px solid transparent;
+    border-bottom:9px solid transparent;
+    transform:translateY(-50%);
+    filter:drop-shadow(0 0 7px rgba(255,207,92,.7));
   }
 
-  .cabinet-lights span{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 35%,#fff6c2,#ffcf5c 46%,#a35f0a);
-    box-shadow:0 0 11px rgba(255,207,92,.8);
+  .payline-mark.left{left:0;border-right:12px solid var(--gold)}
+  .payline-mark.right{right:0;border-left:12px solid var(--gold)}
+
+  .reel-window.winning .payline-mark{animation:markerPulse .55s ease-in-out 4}
+
+  @keyframes markerPulse{
+    50%{transform:translateY(-50%) scale(1.45);filter:drop-shadow(0 0 11px var(--win))}
   }
 
   .reels{
+    position:relative;
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:9px;
-    padding:9px;
+    gap:8px;
+    padding:8px;
     border:1px solid rgba(255,207,92,.3);
-    border-radius:16px;
-    background:#12060b;
-    box-shadow:inset 0 5px 16px rgba(0,0,0,.85);
+    border-radius:15px;
+    background:radial-gradient(ellipse at 50% 50%,#241019 0%,#0b0408 82%);
+    box-shadow:inset 0 9px 20px #000,inset 0 -9px 20px #000,0 0 0 2px rgba(0,0,0,.45);
+  }
+
+  .reels::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:5;
+    border-radius:14px;
+    pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,0) 19%,rgba(0,0,0,0) 81%,rgba(0,0,0,.62) 100%);
   }
 
   .reel-frame{
-    padding:4px;
-    border-radius:14px;
-    background:linear-gradient(180deg,#ffd97a,#b97b15 46%,#6d4509);
-    box-shadow:0 4px 0 #4a2d05,inset 0 1px 0 rgba(255,255,255,.55);
+    position:relative;
+    z-index:1;
+    padding:3px;
+    border-radius:13px;
+    background:linear-gradient(180deg,#ffe198,#b97b15 48%,#6d4509);
+    box-shadow:0 3px 0 #3a2104,inset 0 1px 0 rgba(255,255,255,.6);
   }
 
   .reel{
+    position:relative;
     display:grid;
     place-items:center;
     width:100%;
-    aspect-ratio:1 / 1.2;
+    aspect-ratio:1 / 1.18;
     overflow:hidden;
-    border-radius:11px;
-    background:linear-gradient(180deg,#fffdf7,#eee9dc);
-    box-shadow:inset 0 10px 18px rgba(0,0,0,.22),inset 0 -10px 18px rgba(0,0,0,.16);
-    color:#1c1014;
-    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-    font-size:clamp(2.85rem,13vw,4.6rem);
-    line-height:1;
+    border-radius:10px;
+    background:radial-gradient(ellipse at 50% 45%,#fffaf0 0%,#f8efdc 55%,#dbc9a7 100%);
+    box-shadow:inset 0 10px 16px rgba(50,25,0,.25),inset 0 -12px 16px rgba(50,25,0,.25);
     user-select:none;
     -webkit-user-select:none;
   }
 
-  .reel.spinning{animation:reelSpin .16s linear infinite}
+  .reel::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:2;
+    border-radius:inherit;
+    pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(60,30,0,.08) 100%);
+  }
+
+  .reel .symbol-svg{
+    position:relative;
+    z-index:1;
+    width:78%;
+    height:78%;
+    filter:drop-shadow(0 5px 3px rgba(70,30,0,.22));
+  }
+
+  .reel.spinning{
+    animation:reelSpin .13s linear infinite;
+    filter:blur(1.4px);
+    will-change:transform,filter;
+  }
+
   .reel.stopped{animation:reelStop .24s cubic-bezier(.2,1.5,.4,1)}
   .reel.win{animation:winPulse .55s ease-in-out 4}
+  .reel.dimmed{filter:saturate(.5) brightness(.62);opacity:.7}
 
   @keyframes reelSpin{
-    0%{transform:translateY(-3px);filter:blur(.6px)}
-    50%{transform:translateY(3px);filter:blur(2px)}
-    100%{transform:translateY(-3px);filter:blur(.6px)}
+    0%{transform:translateY(-5px);filter:blur(1.4px)}
+    50%{transform:translateY(5px);filter:blur(2.4px)}
+    100%{transform:translateY(-5px);filter:blur(1.4px)}
   }
 
   @keyframes reelStop{
@@ -192,19 +346,30 @@
   }
 
   @keyframes winPulse{
-    0%,100%{transform:scale(1);background:linear-gradient(180deg,#fffdf7,#eee9dc)}
-    50%{transform:scale(1.06);background:#ffe66d;box-shadow:inset 0 0 18px rgba(120,70,0,.25),0 0 24px rgba(255,230,109,.65)}
+    0%,100%{transform:scale(1);background:radial-gradient(ellipse at 50% 45%,#fffaf0 0%,#f8efdc 55%,#dbc9a7 100%)}
+    50%{transform:scale(1.06);background:#ffe66d;box-shadow:inset 0 0 18px rgba(120,70,0,.25),0 0 26px rgba(255,230,109,.7)}
+  }
+
+  .message-plate{
+    display:flex;
+    align-items:center;
+    min-height:42px;
+    margin-bottom:10px;
+    padding:2px 10px;
+    border:1px solid rgba(255,207,92,.16);
+    border-radius:12px;
+    background:linear-gradient(180deg,rgba(8,3,6,.5),rgba(255,255,255,.025));
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.5);
   }
 
   .message{
     display:flex;
     align-items:center;
     justify-content:center;
-    min-height:2.7em;
-    margin-top:5px;
-    padding:4px 8px;
+    width:100%;
+    min-height:2.2em;
     color:var(--muted);
-    font-size:.95rem;
+    font-size:.92rem;
     font-weight:800;
     line-height:1.25;
     text-align:center;
@@ -216,57 +381,31 @@
   }
 
   .message[data-tone="warn"]{color:#ffb86b}
-  .message[data-tone="lose"]{color:#ff9aa2}
 
   .controls{
     display:flex;
     flex-direction:column;
-    gap:10px;
-  }
-
-  .bet-row{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:9px 10px;
-    border:1px solid rgba(255,255,255,.09);
-    border-radius:15px;
-    background:rgba(255,255,255,.035);
-  }
-
-  .bet-label{
-    min-width:2.35rem;
-    color:var(--gold);
-    font-size:.66rem;
-    font-weight:900;
-    letter-spacing:.17em;
-    text-transform:uppercase;
+    gap:9px;
   }
 
   .bet-options{
-    flex:1;
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
     gap:8px;
   }
 
   .bet-btn{
-    min-height:44px;
+    min-height:48px;
     padding:0 4px;
-    border:1px solid rgba(255,207,92,.3);
-    border-radius:11px;
-    background:linear-gradient(180deg,#2c1621,#190b12);
-    color:var(--cream);
-    font-size:1rem;
+    border:1px solid rgba(255,207,92,.32);
+    border-radius:12px;
+    background:linear-gradient(180deg,#321a26,#1b0c14);
+    color:rgba(255,247,232,.92);
+    font-size:1.05rem;
     font-weight:900;
     font-variant-numeric:tabular-nums;
     cursor:pointer;
     transition:transform .14s ease,border-color .14s ease,background .14s ease,color .14s ease;
-  }
-
-  .bet-btn:hover:not(:disabled){
-    border-color:var(--gold);
-    transform:translateY(-1px);
   }
 
   .bet-btn[aria-pressed="true"]{
@@ -277,9 +416,20 @@
   }
 
   .bet-btn:disabled{
-    opacity:.55;
+    opacity:.42;
     cursor:not-allowed;
     transform:none;
+  }
+
+  .bet-btn[aria-pressed="true"]:disabled{
+    opacity:1;
+    filter:saturate(.88) brightness(.9);
+  }
+
+  .action-area{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
   }
 
   .spin-btn{
@@ -299,8 +449,6 @@
     transition:transform .08s ease,box-shadow .08s ease,filter .15s ease;
   }
 
-  .spin-btn:hover:not(:disabled){filter:brightness(1.08)}
-
   .spin-btn:active:not(:disabled){
     transform:translateY(4px);
     box-shadow:0 2px 0 #6e0b18,0 5px 10px rgba(230,57,70,.28),inset 0 1px 0 rgba(255,255,255,.25);
@@ -308,14 +456,18 @@
 
   .spin-btn:disabled{
     cursor:not-allowed;
-    filter:saturate(.45) brightness(.75);
-    box-shadow:0 4px 0 #4a0b14;
+    border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(180deg,#70404c,#4a222d);
+    color:rgba(255,255,255,.8);
+    box-shadow:0 3px 0 #2e1118;
     transform:translateY(2px);
   }
 
   .spin-key{
-    display:inline-block;
-    margin-left:8px;
+    position:absolute;
+    top:50%;
+    right:16px;
+    transform:translateY(-50%);
     padding:2px 7px;
     border:1px solid rgba(255,255,255,.28);
     border-radius:6px;
@@ -324,54 +476,52 @@
     font-size:.62rem;
     font-weight:800;
     letter-spacing:.08em;
-    vertical-align:middle;
   }
+
+  .spin-btn:disabled .spin-key{opacity:.6}
 
   .restart-btn{
     width:100%;
-    min-height:48px;
+    min-height:64px;
     padding:8px 16px;
-    border:1px solid rgba(255,207,92,.55);
-    border-radius:14px;
+    border:1px solid rgba(255,207,92,.6);
+    border-radius:18px;
     background:linear-gradient(180deg,#fff0c1,#f2c55c);
     color:#2b1705;
-    font-size:.95rem;
+    font-size:1.02rem;
     font-weight:900;
+    letter-spacing:.02em;
     cursor:pointer;
-    box-shadow:0 4px 0 #9b6a19;
+    box-shadow:0 6px 0 #9b6a19,0 10px 20px rgba(0,0,0,.25);
     transition:transform .08s ease,box-shadow .08s ease;
   }
 
-  .restart-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9b6a19}
+  .restart-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #9b6a19}
   .restart-btn[hidden]{display:none}
 
   .paytable-card{
-    padding:14px 14px 12px;
+    padding:16px 14px 14px;
     border:1px solid rgba(255,207,92,.24);
-    border-radius:18px;
-    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+    border-radius:20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));
+    box-shadow:0 16px 30px rgba(0,0,0,.24);
   }
 
-  .paytable-heading{
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    gap:10px;
-    margin-bottom:6px;
-  }
+  .paytable-heading{margin-bottom:8px}
 
   .paytable-heading h2{
-    margin:0;
+    margin:0 0 2px;
     color:var(--gold);
     font-family:Georgia,"Times New Roman",serif;
-    font-size:1.12rem;
+    font-size:1.3rem;
     letter-spacing:.04em;
   }
 
-  .paytable-heading span{
+  .paytable-heading p{
+    margin:0;
     color:var(--muted);
-    font-size:.66rem;
-    text-align:right;
+    font-size:.75rem;
+    letter-spacing:.02em;
   }
 
   .paytable{
@@ -380,12 +530,12 @@
   }
 
   .paytable th{
-    padding:4px 6px 6px;
+    padding:5px 4px 7px;
     border-bottom:1px solid rgba(255,207,92,.18);
     color:var(--muted);
-    font-size:.61rem;
+    font-size:.66rem;
     font-weight:900;
-    letter-spacing:.14em;
+    letter-spacing:.1em;
     text-align:left;
     text-transform:uppercase;
   }
@@ -394,57 +544,117 @@
   .paytable td:last-child{text-align:right}
 
   .paytable td{
-    padding:5px 6px;
-    border-bottom:1px solid rgba(255,255,255,.06);
-    font-size:.94rem;
+    padding:6px 4px;
+    border-bottom:1px solid rgba(255,255,255,.07);
     vertical-align:middle;
   }
 
   .paytable tr:last-child td{border-bottom:0}
 
-  .paytable .combo{
-    font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
-    font-size:1.13rem;
+  .paytable tr.jackpot-row .combo-set .symbol-svg{filter:drop-shadow(0 0 6px rgba(255,207,92,.4))}
+
+  .paytable tr.jackpot-row .pay{color:#fff2b5}
+
+  .combo-cell{padding-left:4px}
+
+  .combo-set{
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+
+  .combo-set .symbol-svg{
+    width:30px;
+    height:30px;
+    flex:0 0 auto;
+    filter:drop-shadow(0 2px 1px rgba(0,0,0,.25));
+  }
+
+  .any-tag{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:30px;
+    height:24px;
+    margin-left:2px;
+    padding:0 6px;
+    border:1px dashed rgba(255,207,92,.45);
+    border-radius:999px;
+    color:var(--muted);
+    font-size:.62rem;
+    font-weight:900;
     letter-spacing:.08em;
-    white-space:nowrap;
+    text-transform:uppercase;
   }
 
   .paytable .pay{
     color:var(--gold-soft);
+    font-size:1.12rem;
     font-weight:900;
     font-variant-numeric:tabular-nums;
     white-space:nowrap;
   }
 
   .paytable-note{
-    margin:8px 2px 0;
+    margin:9px 2px 0;
     color:var(--muted);
-    font-size:.67rem;
-    line-height:1.4;
+    font-size:.72rem;
+    line-height:1.42;
   }
 
   .footnote{
     margin:0;
-    color:rgba(255,247,232,.55);
-    font-size:.67rem;
-    letter-spacing:.04em;
+    color:rgba(255,247,232,.72);
+    font-size:.72rem;
+    letter-spacing:.03em;
+    line-height:1.4;
     text-align:center;
+  }
+
+  @media (hover:hover){
+    .bet-btn:hover:not(:disabled){
+      border-color:var(--gold);
+      transform:translateY(-1px);
+    }
+
+    .spin-btn:hover:not(:disabled){filter:brightness(1.08)}
+  }
+
+  @media (hover:none) and (pointer:coarse){
+    .spin-key{display:none}
+  }
+
+  @media (min-width:960px){
+    body{padding-top:max(16px,env(safe-area-inset-top));padding-bottom:20px}
+    .stage{margin-block:auto;gap:15px}
+    .layout{
+      display:grid;
+      grid-template-columns:minmax(0,530px) minmax(300px,350px);
+      justify-content:center;
+      align-items:start;
+      gap:22px;
+    }
+    .play-column,.side-column{max-width:none;margin:0}
+    h1{font-size:3.25rem}
   }
 
   @media (max-width:360px){
     body{padding-left:10px;padding-right:10px}
-    .machine{gap:11px}
-    .cabinet{padding-left:10px;padding-right:10px}
-    .reels{gap:7px;padding:7px}
+    .stage{gap:11px}
+    .cabinet{padding-left:10px;padding-right:10px;border-radius:22px}
+    .reel-window{padding:0 13px}
+    .reels{gap:6px;padding:7px}
     .reel-frame{padding:3px;border-radius:11px}
     .reel{border-radius:9px}
-    .bet-row{gap:7px;padding:8px}
     .bet-options{gap:6px}
-    .spin-key{display:none}
     .paytable-card{padding-left:11px;padding-right:11px}
+    .combo-set .symbol-svg{width:27px;height:27px}
   }
 
   @media (prefers-reduced-motion:reduce){
+    .marquee span,
+    .cabinet.is-spinning .marquee span,
+    .reel-window.winning .payline-mark{animation:none}
     .reel.spinning{animation:none;filter:blur(1.2px)}
     .reel.stopped{animation:none}
     .reel.win{animation:none;background:#ffe66d;box-shadow:inset 0 0 18px rgba(120,70,0,.25),0 0 0 3px rgba(255,230,109,.5)}
@@ -453,63 +663,176 @@
 </style>
 </head>
 <body>
-<main class="machine" aria-labelledby="game-title">
+<svg class="symbol-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4b8"/>
+      <stop offset=".45" stop-color="#ffcf5c"/>
+      <stop offset="1" stop-color="#c47a10"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8cf"/>
+      <stop offset="1" stop-color="#e8a82c"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7d86"/>
+      <stop offset=".48" stop-color="#e63946"/>
+      <stop offset="1" stop-color="#981323"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9e76a"/>
+      <stop offset="1" stop-color="#2f7a2c"/>
+    </linearGradient>
+    <linearGradient id="lemonGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff9b0"/>
+      <stop offset=".5" stop-color="#ffd83d"/>
+      <stop offset="1" stop-color="#e39a12"/>
+    </linearGradient>
+    <linearGradient id="rindGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fdc58"/>
+      <stop offset="1" stop-color="#236b29"/>
+    </linearGradient>
+    <linearGradient id="fleshGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6573"/>
+      <stop offset="1" stop-color="#cf1d34"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="sym-cherry" viewBox="0 0 100 100">
+    <path d="M46 52 C44 34 52 20 65 12" fill="none" stroke="#2f6b24" stroke-width="6" stroke-linecap="round"/>
+    <path d="M54 54 C58 36 61 22 65 12" fill="none" stroke="#3d8a2f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M65 14 C76 6 88 8 94 18 C84 28 70 26 65 14 Z" fill="url(#leafGrad)" stroke="#1f4d1a" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="34" cy="67" r="20" fill="url(#redGrad)" stroke="#67101d" stroke-width="4"/>
+    <circle cx="67" cy="70" r="20" fill="url(#redGrad)" stroke="#67101d" stroke-width="4"/>
+    <ellipse cx="27" cy="59" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-28 27 59)"/>
+    <ellipse cx="60" cy="62" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-28 60 62)"/>
+  </symbol>
+
+  <symbol id="sym-lemon" viewBox="0 0 100 100">
+    <path d="M60 22 C72 10 86 10 94 18 C86 30 72 32 60 22 Z" fill="url(#leafGrad)" stroke="#1f4d1a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M50 12 C56 12 58 18 62 22 C78 30 86 44 84 58 C82 78 67 92 50 92 C33 92 18 78 16 58 C14 44 22 30 38 22 C42 18 44 12 50 12 Z" fill="url(#lemonGrad)" stroke="#7a4a05" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="42" rx="10" ry="18" fill="#fff" opacity=".3" transform="rotate(24 36 42)"/>
+  </symbol>
+
+  <symbol id="sym-bell" viewBox="0 0 100 100">
+    <circle cx="50" cy="16" r="7" fill="none" stroke="#8c560b" stroke-width="5"/>
+    <path d="M50 20 C62 20 69 30 70 42 C71 52 77 58 83 63 C86 66 84 71 79 71 H21 C16 71 14 66 17 63 C23 58 29 52 30 42 C31 30 38 20 50 20 Z" fill="url(#goldGrad)" stroke="#6e4105" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="18" y="62" width="64" height="10" rx="5" fill="url(#goldLight)" stroke="#6e4105" stroke-width="3.5"/>
+    <circle cx="50" cy="81" r="8" fill="url(#goldGrad)" stroke="#6e4105" stroke-width="3.5"/>
+    <path d="M37 37 C38 31 42 28 47 27" fill="none" stroke="#fff5c0" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  </symbol>
+
+  <symbol id="sym-watermelon" viewBox="0 0 100 100">
+    <path d="M12 36 H88 C86 66 70 86 50 86 C30 86 14 66 12 36 Z" fill="url(#rindGrad)" stroke="#1e5a24" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M21 40 H79 C76 62 65 77 50 77 C35 77 24 62 21 40 Z" fill="#f7f1c7" opacity=".9"/>
+    <path d="M25 43 H75 C72 61 63 73 50 73 C37 73 28 61 25 43 Z" fill="url(#fleshGrad)"/>
+    <ellipse cx="38" cy="52" rx="3" ry="5" fill="#3a150d" transform="rotate(-20 38 52)"/>
+    <ellipse cx="50" cy="58" rx="3" ry="5" fill="#3a150d"/>
+    <ellipse cx="62" cy="52" rx="3" ry="5" fill="#3a150d" transform="rotate(20 62 52)"/>
+    <ellipse cx="44" cy="66" rx="3" ry="4.5" fill="#3a150d" transform="rotate(-10 44 66)"/>
+    <ellipse cx="57" cy="66" rx="3" ry="4.5" fill="#3a150d" transform="rotate(10 57 66)"/>
+  </symbol>
+
+  <symbol id="sym-star" viewBox="0 0 100 100">
+    <path d="M50 10 L62 36.5 L91 40.2 L69.5 60.2 L75.8 89 L50 74.8 L24.2 89 L30.5 60.2 L9 40.2 L38 36.5 Z" fill="url(#goldGrad)" stroke="#6e4105" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M50 23 L57 40 L75 42.2 L61.5 54.5 L65.5 72.2 L50 63.3 L34.5 72.2 L38.5 54.5 L25 42.2 L43 40 Z" fill="#fff4b8" opacity=".35"/>
+  </symbol>
+
+  <symbol id="sym-seven" viewBox="0 0 100 100">
+    <path d="M20 18 H80 V35 L54 86 H29 L57 38 H20 Z" fill="url(#redGrad)" stroke="url(#goldGrad)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M27 25 H72" stroke="#ffd8dc" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+</svg>
+
+<main class="stage" aria-labelledby="game-title">
+  <nav class="bundle-nav" aria-label="Lucky Slots bundle">
+    <a href="index.html" aria-current="page">Lucky Slots <span>3 reels</span></a>
+    <a href="five.html">Five Slot <span>5 lines · progressive</span></a>
+    <a href="seven.html">Coolcentilian <span>7 lines · progressive</span></a>
+  </nav>
+
   <header class="masthead">
-    <p class="kicker">Play credits only</p>
     <h1 id="game-title"><span class="title-lucky">Lucky</span> <span class="title-slots">Slots</span></h1>
     <p class="subtitle">Three reels. Six symbols. One lucky pull.</p>
   </header>
 
-  <section class="meter" aria-label="Game status">
-    <div class="meter-cell">
-      <span class="meter-label">Credits</span>
-      <strong id="credits" class="meter-value">500</strong>
-    </div>
-    <div class="meter-cell">
-      <span class="meter-label">Current bet</span>
-      <strong id="bet" class="meter-value">1</strong>
-    </div>
-  </section>
+  <div class="layout">
+    <section class="play-column" aria-label="Lucky Slots game">
+      <section class="cabinet" aria-label="Slot cabinet">
+        <div class="marquee" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
 
-  <section class="cabinet" aria-label="Slot machine">
-    <div class="cabinet-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div id="reels" class="reels" role="group" aria-label="Slot reels">
-      <div class="reel-frame"><div class="reel" id="reel-0" role="img" aria-label="Reel 1: cherry">🍒</div></div>
-      <div class="reel-frame"><div class="reel" id="reel-1" role="img" aria-label="Reel 2: cherry">🍒</div></div>
-      <div class="reel-frame"><div class="reel" id="reel-2" role="img" aria-label="Reel 3: cherry">🍒</div></div>
-    </div>
-    <div id="msg" class="message" role="status" aria-live="polite" data-tone="info"></div>
-  </section>
+        <section class="meter" aria-label="Game status">
+          <div class="meter-cell credits">
+            <span class="meter-label">Credits</span>
+            <strong id="credits" class="meter-value">500</strong>
+          </div>
+          <div class="meter-cell bet">
+            <span class="meter-label">Current bet</span>
+            <strong id="bet" class="meter-value">1</strong>
+          </div>
+        </section>
 
-  <section class="controls" aria-label="Game controls">
-    <div class="bet-row">
-      <span class="bet-label" id="bet-label">Bet</span>
-      <div class="bet-options" role="group" aria-labelledby="bet-label">
-        <button class="bet-btn" type="button" data-bet="0" aria-pressed="true">1</button>
-        <button class="bet-btn" type="button" data-bet="1" aria-pressed="false">5</button>
-        <button class="bet-btn" type="button" data-bet="2" aria-pressed="false">10</button>
-        <button class="bet-btn" type="button" data-bet="3" aria-pressed="false">25</button>
-      </div>
-    </div>
-    <button id="spin" class="spin-btn" type="button">SPIN <span class="spin-key" aria-hidden="true">Space</span></button>
-    <button id="restart" class="restart-btn" type="button" hidden>Restart with 500 credits</button>
-  </section>
+        <div class="reel-window">
+          <span class="payline-mark left" aria-hidden="true"></span>
+          <span class="payline-mark right" aria-hidden="true"></span>
+          <div id="reels" class="reels" role="group" aria-label="Slot reels">
+            <div class="reel-frame">
+              <div class="reel" id="reel-0" role="img" aria-label="Reel 1: Cherries">
+                <svg class="symbol-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#sym-cherry"></use></svg>
+              </div>
+            </div>
+            <div class="reel-frame">
+              <div class="reel" id="reel-1" role="img" aria-label="Reel 2: Cherries">
+                <svg class="symbol-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#sym-cherry"></use></svg>
+              </div>
+            </div>
+            <div class="reel-frame">
+              <div class="reel" id="reel-2" role="img" aria-label="Reel 3: Cherries">
+                <svg class="symbol-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#sym-cherry"></use></svg>
+              </div>
+            </div>
+          </div>
+        </div>
 
-  <section class="paytable-card" aria-labelledby="paytable-title">
-    <div class="paytable-heading">
-      <h2 id="paytable-title">Paytable</h2>
-      <span>Multiplier × your bet</span>
-    </div>
-    <table id="paytable" class="paytable">
-      <thead>
-        <tr><th scope="col">Symbols</th><th scope="col">Pays</th></tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-    <p class="paytable-note">Three matching symbols pay the multiplier shown. A cherry pair pays when the first two reels show cherries.</p>
-  </section>
+        <div class="message-plate">
+          <div id="msg" class="message" role="status" aria-live="polite" data-tone="info"></div>
+        </div>
 
-  <p class="footnote">Play credits only. No real money, ever.</p>
+        <section class="controls" aria-label="Game controls">
+          <div class="bet-options" role="group" aria-label="Bet per spin">
+            <button class="bet-btn" type="button" data-bet="0" aria-pressed="true">1</button>
+            <button class="bet-btn" type="button" data-bet="1" aria-pressed="false">5</button>
+            <button class="bet-btn" type="button" data-bet="2" aria-pressed="false">10</button>
+            <button class="bet-btn" type="button" data-bet="3" aria-pressed="false">25</button>
+          </div>
+          <div class="action-area">
+            <button id="spin" class="spin-btn" type="button"><span id="spin-label">SPIN</span><span class="spin-key" aria-hidden="true">Space</span></button>
+            <button id="restart" class="restart-btn" type="button" hidden>Restart with 500 credits</button>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <aside class="side-column" aria-label="Paytable and house note">
+      <section class="paytable-card" aria-labelledby="paytable-title">
+        <div class="paytable-heading">
+          <h2 id="paytable-title">Paytable</h2>
+          <p>Multipliers × your bet</p>
+        </div>
+        <table id="paytable" class="paytable">
+          <thead>
+            <tr><th scope="col">Symbols</th><th scope="col">Pays</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="paytable-note">Three matching symbols pay the multiplier shown. A cherry pair pays when the first two reels show cherries.</p>
+      </section>
+
+      <p class="footnote">Play credits only. No real money, ever.</p>
+    </aside>
+  </div>
 </main>
 
 <script>
@@ -525,6 +848,14 @@ const SYMBOLS = [
 const CHERRY_PAIR_PAY = 1;          // first two reels cherries, third not
 const BETS = [1,5,10,25];
 const TOTAL_WEIGHT = SYMBOLS.reduce((a,x)=>a+x.weight,0);
+const SYMBOL_ART = {
+  "🍒": {key:"cherry", name:"Cherries"},
+  "🍋": {key:"lemon", name:"Lemon"},
+  "🔔": {key:"bell", name:"Bell"},
+  "🍉": {key:"watermelon", name:"Watermelon"},
+  "⭐": {key:"star", name:"Star"},
+  "7️⃣": {key:"seven", name:"Lucky seven"},
+};
 
 // ---------- State ----------
 let credits = 500, betIdx = 0, spinning = false;
@@ -552,11 +883,15 @@ function simulate(n=1e6){                    // check RTP in the console: simula
 
 // ---------- UI ----------
 const $ = id => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
 const reelEls = [...document.querySelectorAll(".reel")];
 const betBtns = [...document.querySelectorAll(".bet-btn")];
 const spinBtn = $("spin");
+const spinLabel = $("spin-label");
 const restartBtn = $("restart");
 const msgEl = $("msg");
+const cabinetEl = document.querySelector(".cabinet");
+const reelWindowEl = document.querySelector(".reel-window");
 
 // ---------- Sound (Web Audio, generated in the browser) ----------
 let audioCtx = null;
@@ -707,13 +1042,36 @@ const sound = {
   }
 };
 
+function createSymbol(key){
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("class", "symbol-svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const use = document.createElementNS(SVG_NS, "use");
+  use.setAttribute("href", `#sym-${key}`);
+  svg.append(use);
+  return svg;
+}
+
+function setReelFace(el, sym){
+  const art = SYMBOL_ART[sym.s];
+  const use = el.querySelector("use");
+  if (use && art){
+    use.setAttribute("href", `#sym-${art.key}`);
+  } else {
+    el.replaceChildren(createSymbol(art ? art.key : "cherry"));
+  }
+}
+
 function setMessage(text, tone = "info"){
   msgEl.textContent = text;
   msgEl.dataset.tone = tone;
 }
 
 function setReelLabel(el, index, sym){
-  el.setAttribute("aria-label", `Reel ${index + 1}: ${sym.s}`);
+  const art = SYMBOL_ART[sym.s];
+  el.setAttribute("aria-label", `Reel ${index + 1}: ${art ? art.name : sym.s}`);
 }
 
 function render(){
@@ -721,6 +1079,8 @@ function render(){
   $("credits").textContent = credits;
   $("bet").textContent = bet;
   spinBtn.disabled = spinning || credits < bet;
+  spinLabel.textContent = spinning ? "SPINNING…" : "SPIN";
+  cabinetEl.classList.toggle("is-spinning", spinning);
 
   betBtns.forEach((btn, i) => {
     btn.disabled = spinning;
@@ -732,9 +1092,9 @@ function render(){
 
   if (!spinning){
     if (out){
-      setMessage("Out of credits. Restart to play again.", "lose");
+      setMessage("Out of credits. Restart to play again.", "warn");
     } else if (credits < bet){
-      setMessage("Not enough credits for this bet. Choose a lower bet.", "warn");
+      setMessage(`Not enough credits for a ${bet}-credit bet. Choose a lower bet.`, "warn");
     }
   }
 }
@@ -743,12 +1103,20 @@ function buildPaytable(){
   const body = $("paytable").querySelector("tbody");
   body.replaceChildren();
 
-  SYMBOLS.slice().reverse().forEach(sym => {
+  SYMBOLS.slice().reverse().forEach((sym, rowIndex) => {
     const row = document.createElement("tr");
+    if (rowIndex === 0) row.className = "jackpot-row";
+
     const combo = document.createElement("td");
     const pay = document.createElement("td");
-    combo.className = "combo";
-    combo.textContent = `${sym.s}${sym.s}${sym.s}`;
+    const art = SYMBOL_ART[sym.s];
+    const comboSet = document.createElement("div");
+    combo.className = "combo-cell";
+    combo.setAttribute("aria-label", `${art.name} three of a kind`);
+    comboSet.className = "combo-set";
+    for (let i = 0; i < 3; i++) comboSet.append(createSymbol(art.key));
+    combo.append(comboSet);
+
     pay.className = "pay";
     pay.textContent = `×${sym.pay}`;
     row.append(combo, pay);
@@ -758,8 +1126,16 @@ function buildPaytable(){
   const pairRow = document.createElement("tr");
   const pairCombo = document.createElement("td");
   const pairPay = document.createElement("td");
-  pairCombo.className = "combo";
-  pairCombo.textContent = "🍒🍒 + any";
+  const pairSet = document.createElement("div");
+  pairCombo.className = "combo-cell";
+  pairCombo.setAttribute("aria-label", "Two cherries on the first two reels plus any third symbol");
+  pairSet.className = "combo-set";
+  pairSet.append(createSymbol("cherry"), createSymbol("cherry"));
+  const anyTag = document.createElement("span");
+  anyTag.className = "any-tag";
+  anyTag.textContent = "any";
+  pairSet.append(anyTag);
+  pairCombo.append(pairSet);
   pairPay.className = "pay";
   pairPay.textContent = `×${CHERRY_PAIR_PAY}`;
   pairRow.append(pairCombo, pairPay);
@@ -768,11 +1144,11 @@ function buildPaytable(){
 
 function animateReel(el, finalSym, duration, index){
   return new Promise(resolve => {
-    const symbols = SYMBOLS.map(x => x.s);
+    const symbols = SYMBOLS;
     let last = null;
     const t0 = performance.now();
 
-    el.classList.remove("win", "stopped");
+    el.classList.remove("win", "stopped", "dimmed");
     el.classList.add("spinning");
     el.setAttribute("aria-label", `Reel ${index + 1}: spinning`);
 
@@ -780,11 +1156,11 @@ function animateReel(el, finalSym, duration, index){
       if (now - t0 < duration){
         let next = symbols[Math.floor(Math.random() * symbols.length)];
         if (next === last) next = symbols[(symbols.indexOf(next) + 1) % symbols.length];
-        el.textContent = next;
+        setReelFace(el, next);
         last = next;
-        setTimeout(() => requestAnimationFrame(tick), 60);
+        setTimeout(() => requestAnimationFrame(tick), 45);
       } else {
-        el.textContent = finalSym.s;
+        setReelFace(el, finalSym);
         el.classList.remove("spinning");
         el.classList.add("stopped");
         setReelLabel(el, index, finalSym);
@@ -801,8 +1177,9 @@ async function spin(){
 
   spinning = true;
   credits -= bet;
-  setMessage("", "info");
-  reelEls.forEach(e => e.classList.remove("win", "stopped"));
+  setMessage("Spinning…", "info");
+  reelEls.forEach(e => e.classList.remove("win", "stopped", "dimmed"));
+  reelWindowEl.classList.remove("winning");
   sound.spinStart();
   render();
 
@@ -814,20 +1191,29 @@ async function spin(){
 
   if (win){
     credits += win;
-    reelEls.forEach(e => e.classList.add("win"));
+    const allSame = result[0].s === result[1].s && result[1].s === result[2].s;
+    const winning = allSame ? [0, 1, 2] : [0, 1];
+    reelEls.forEach((el, i) => {
+      const isWinner = winning.includes(i);
+      el.classList.toggle("win", isWinner);
+      el.classList.toggle("dimmed", !isWinner);
+    });
+    reelWindowEl.classList.add("winning");
+
+    const word = win === 1 ? "credit" : "credits";
     if (win === 250 * bet){
       sound.jackpot();
-      setMessage(`Jackpot! You win ${win} credits!`, "win");
+      setMessage(`Jackpot! You win ${win} ${word}!`, "win");
     } else {
       sound.win();
-      setMessage(`You win ${win} credits!`, "win");
+      setMessage(`You win ${win} ${word}!`, "win");
     }
     render();
   } else {
     render();
     if (credits < BETS[0]) sound.outOfCredits();
     if (credits >= BETS[0] && credits >= bet){
-      setMessage("No win this spin. Try again.", "lose");
+      setMessage("No win this spin.", "lose");
     }
   }
 }
@@ -837,9 +1223,10 @@ function restart(){
 
   credits = 500;
   betIdx = 0;
+  reelWindowEl.classList.remove("winning");
   reelEls.forEach((el, i) => {
-    el.classList.remove("win", "stopped", "spinning");
-    el.textContent = SYMBOLS[0].s;
+    el.classList.remove("win", "stopped", "spinning", "dimmed");
+    setReelFace(el, SYMBOLS[0]);
     setReelLabel(el, i, SYMBOLS[0]);
   });
   setMessage("Fresh start — 500 play credits.", "info");
@@ -862,7 +1249,7 @@ betBtns.forEach((btn, i) => {
   btn.addEventListener("click", () => {
     if (spinning) return;
     betIdx = i;
-    setMessage("", "info");
+    setMessage("Tap SPIN or press Space to play.", "info");
     render();
   });
 });
@@ -878,9 +1265,12 @@ document.addEventListener("keydown", e => {
 });
 
 buildPaytable();
-reelEls.forEach((el, i) => setReelLabel(el, i, SYMBOLS[0]));
+reelEls.forEach((el, i) => {
+  setReelFace(el, SYMBOLS[0]);
+  setReelLabel(el, i, SYMBOLS[0]);
+});
 render();
-if (!msgEl.textContent) setMessage("Press SPIN or hit Space to play.", "info");
+if (!msgEl.textContent) setMessage("Tap SPIN or press Space to play.", "info");
 </script>
 </body>
 </html>

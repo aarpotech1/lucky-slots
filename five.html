@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140910">
+<title>Five Slot — Lucky Slots Bundle</title>
+<link rel="stylesheet" href="line-slots.css">
+</head>
+<body>
+<svg class="symbol-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4b8"/>
+      <stop offset=".45" stop-color="#ffcf5c"/>
+      <stop offset="1" stop-color="#c47a10"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8cf"/>
+      <stop offset="1" stop-color="#e8a82c"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7d86"/>
+      <stop offset=".48" stop-color="#e63946"/>
+      <stop offset="1" stop-color="#981323"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9e76a"/>
+      <stop offset="1" stop-color="#2f7a2c"/>
+    </linearGradient>
+    <linearGradient id="lemonGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff9b0"/>
+      <stop offset=".5" stop-color="#ffd83d"/>
+      <stop offset="1" stop-color="#e39a12"/>
+    </linearGradient>
+    <linearGradient id="rindGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fdc58"/>
+      <stop offset="1" stop-color="#236b29"/>
+    </linearGradient>
+    <linearGradient id="fleshGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6573"/>
+      <stop offset="1" stop-color="#cf1d34"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="sym-cherry" viewBox="0 0 100 100">
+    <path d="M46 52 C44 34 52 20 65 12" fill="none" stroke="#2f6b24" stroke-width="6" stroke-linecap="round"/>
+    <path d="M54 54 C58 36 61 22 65 12" fill="none" stroke="#3d8a2f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M65 14 C76 6 88 8 94 18 C84 28 70 26 65 14 Z" fill="url(#leafGrad)" stroke="#1f4d1a" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="34" cy="67" r="20" fill="url(#redGrad)" stroke="#67101d" stroke-width="4"/>
+    <circle cx="67" cy="70" r="20" fill="url(#redGrad)" stroke="#67101d" stroke-width="4"/>
+    <ellipse cx="27" cy="59" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-28 27 59)"/>
+    <ellipse cx="60" cy="62" rx="7" ry="4.5" fill="#fff" opacity=".45" transform="rotate(-28 60 62)"/>
+  </symbol>
+
+  <symbol id="sym-lemon" viewBox="0 0 100 100">
+    <path d="M60 22 C72 10 86 10 94 18 C86 30 72 32 60 22 Z" fill="url(#leafGrad)" stroke="#1f4d1a" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M50 12 C56 12 58 18 62 22 C78 30 86 44 84 58 C82 78 67 92 50 92 C33 92 18 78 16 58 C14 44 22 30 38 22 C42 18 44 12 50 12 Z" fill="url(#lemonGrad)" stroke="#7a4a05" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="36" cy="42" rx="10" ry="18" fill="#fff" opacity=".3" transform="rotate(24 36 42)"/>
+  </symbol>
+
+  <symbol id="sym-bell" viewBox="0 0 100 100">
+    <circle cx="50" cy="16" r="7" fill="none" stroke="#8c560b" stroke-width="5"/>
+    <path d="M50 20 C62 20 69 30 70 42 C71 52 77 58 83 63 C86 66 84 71 79 71 H21 C16 71 14 66 17 63 C23 58 29 52 30 42 C31 30 38 20 50 20 Z" fill="url(#goldGrad)" stroke="#6e4105" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="18" y="62" width="64" height="10" rx="5" fill="url(#goldLight)" stroke="#6e4105" stroke-width="3.5"/>
+    <circle cx="50" cy="81" r="8" fill="url(#goldGrad)" stroke="#6e4105" stroke-width="3.5"/>
+    <path d="M37 37 C38 31 42 28 47 27" fill="none" stroke="#fff5c0" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  </symbol>
+
+  <symbol id="sym-watermelon" viewBox="0 0 100 100">
+    <path d="M12 36 H88 C86 66 70 86 50 86 C30 86 14 66 12 36 Z" fill="url(#rindGrad)" stroke="#1e5a24" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M21 40 H79 C76 62 65 77 50 77 C35 77 24 62 21 40 Z" fill="#f7f1c7" opacity=".9"/>
+    <path d="M25 43 H75 C72 61 63 73 50 73 C37 73 28 61 25 43 Z" fill="url(#fleshGrad)"/>
+    <ellipse cx="38" cy="52" rx="3" ry="5" fill="#3a150d" transform="rotate(-20 38 52)"/>
+    <ellipse cx="50" cy="58" rx="3" ry="5" fill="#3a150d"/>
+    <ellipse cx="62" cy="52" rx="3" ry="5" fill="#3a150d" transform="rotate(20 62 52)"/>
+    <ellipse cx="44" cy="66" rx="3" ry="4.5" fill="#3a150d" transform="rotate(-10 44 66)"/>
+    <ellipse cx="57" cy="66" rx="3" ry="4.5" fill="#3a150d" transform="rotate(10 57 66)"/>
+  </symbol>
+
+  <symbol id="sym-star" viewBox="0 0 100 100">
+    <path d="M50 10 L62 36.5 L91 40.2 L69.5 60.2 L75.8 89 L50 74.8 L24.2 89 L30.5 60.2 L9 40.2 L38 36.5 Z" fill="url(#goldGrad)" stroke="#6e4105" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M50 23 L57 40 L75 42.2 L61.5 54.5 L65.5 72.2 L50 63.3 L34.5 72.2 L38.5 54.5 L25 42.2 L43 40 Z" fill="#fff4b8" opacity=".35"/>
+  </symbol>
+
+  <symbol id="sym-seven" viewBox="0 0 100 100">
+    <path d="M20 18 H80 V35 L54 86 H29 L57 38 H20 Z" fill="url(#redGrad)" stroke="url(#goldGrad)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M27 25 H72" stroke="#ffd8dc" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  </symbol>
+
+  <symbol id="sym-five" viewBox="0 0 100 100">
+    <text x="50" y="77" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="82" font-weight="900" fill="url(#redGrad)" stroke="url(#goldGrad)" stroke-width="6" paint-order="stroke" stroke-linejoin="round">5</text>
+  </symbol>
+</svg>
+
+<main class="stage" aria-labelledby="game-title">
+  <nav class="bundle-nav" aria-label="Lucky Slots bundle">
+    <a href="index.html">Lucky Slots <span>3 reels</span></a>
+    <a href="five.html" aria-current="page">Five Slot <span>5 lines · progressive</span></a>
+    <a href="seven.html">Coolcentilian <span>7 lines · progressive</span></a>
+  </nav>
+
+  <header class="masthead">
+    <h1 id="game-title"><span class="title-lucky">Five</span> <span class="title-slots">Slot</span></h1>
+    <p class="subtitle">5 reels · 5 paylines · Progressive jackpot</p>
+  </header>
+
+  <div class="layout">
+    <section class="play-column" aria-label="Five Slot game">
+      <section class="cabinet" aria-label="Slot cabinet">
+        <div class="marquee" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <section class="meter" aria-label="Game status">
+          <div class="meter-cell credits">
+            <span class="meter-label">Credits</span>
+            <strong id="credits" class="meter-value">500</strong>
+          </div>
+          <div class="meter-cell bet">
+            <span class="meter-label">Current bet</span>
+            <strong id="bet" class="meter-value">1</strong>
+          </div>
+          <div class="meter-cell jackpot-cell">
+            <span class="meter-label">Progressive jackpot</span>
+            <strong id="jackpot" class="jackpot-value">5,000.00</strong>
+          </div>
+        </section>
+
+        <div class="reel-window">
+          <span class="payline-mark left" aria-hidden="true"></span>
+          <span class="payline-mark right" aria-hidden="true"></span>
+          <div id="reels" class="line-reels cols-5" role="group" aria-label="Slot reels"></div>
+        </div>
+
+        <div class="message-plate">
+          <div id="msg" class="message" role="status" aria-live="polite" data-tone="info"></div>
+        </div>
+
+        <section class="controls" aria-label="Game controls">
+          <div class="bet-options" role="group" aria-label="Bet per spin">
+            <button class="bet-btn" type="button" data-bet="0" aria-pressed="true">1</button>
+            <button class="bet-btn" type="button" data-bet="1" aria-pressed="false">5</button>
+            <button class="bet-btn" type="button" data-bet="2" aria-pressed="false">10</button>
+            <button class="bet-btn" type="button" data-bet="3" aria-pressed="false">25</button>
+          </div>
+          <div class="action-area">
+            <button id="spin" class="spin-btn" type="button"><span id="spin-label">SPIN</span><span class="spin-key" aria-hidden="true">Space</span></button>
+            <button id="restart" class="restart-btn" type="button" hidden>Restart with 500 credits</button>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <aside class="side-column" aria-label="Paytable, paylines and house note">
+      <section class="paytable-card" aria-labelledby="paytable-title">
+        <div class="paytable-heading">
+          <h2 id="paytable-title">Paytable</h2>
+          <p>Line pays × your bet · left to right</p>
+        </div>
+        <table id="paytable" class="paytable line-pay">
+          <thead>
+            <tr><th scope="col">Symbol</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5+</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="paytable-note">Three or more matching symbols from the left pay the multiplier shown. Five golden 5s anywhere on the reels win the progressive jackpot.</p>
+      </section>
+
+      <section class="paylines-card" aria-labelledby="paylines-title">
+        <div class="paytable-heading">
+          <h2 id="paylines-title">Paylines</h2>
+          <p>Rows, diagonals and peaks in every direction</p>
+        </div>
+        <div id="paylines" class="paylines-grid"></div>
+      </section>
+
+      <p class="footnote">Play credits only. No real money, ever.</p>
+    </aside>
+  </div>
+</main>
+
+<script src="sound.js"></script>
+<script>
+// ---------- Config ----------
+const CONFIG = {
+  reels: 5,
+  classes: "cols-5",
+  jackpotSeed: 5000,
+  jackpotRate: 0.05,
+  scatter: {s: "5️⃣", count: 5},
+};
+const SYMBOLS = [
+  {s:"🍒", weight:28, pay:[1, 2, 5]},
+  {s:"🍋", weight:23, pay:[2, 4, 10]},
+  {s:"🔔", weight:18, pay:[5, 10, 25]},
+  {s:"🍉", weight:13, pay:[10, 25, 60]},
+  {s:"⭐", weight:8,  pay:[25, 75, 200]},
+  {s:"7️⃣", weight:2,  pay:[100, 300, 1000]},
+  {s:"5️⃣", weight:8,  scatter:true},
+];
+const PAYLINES = [
+  [1,1,1,1,1],
+  [0,0,0,0,0],
+  [2,2,2,2,2],
+  [0,1,2,1,0],
+  [2,1,0,1,2],
+];
+const BETS = [1,5,10,25];
+const TOTAL_WEIGHT = SYMBOLS.reduce((a,x)=>a+x.weight,0);
+const SYMBOL_ART = {
+  "🍒": {key:"cherry", name:"Cherries"},
+  "🍋": {key:"lemon", name:"Lemon"},
+  "🔔": {key:"bell", name:"Bell"},
+  "🍉": {key:"watermelon", name:"Watermelon"},
+  "⭐": {key:"star", name:"Star"},
+  "7️⃣": {key:"seven", name:"Lucky seven"},
+  "5️⃣": {key:"five", name:"Golden five scatter"},
+};
+
+// ---------- State ----------
+let credits = 500, betIdx = 0, spinning = false, jackpot = CONFIG.jackpotSeed;
+
+// ---------- Core logic ----------
+function secureRandom(){
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2**32;
+}
+function pickSymbol(){
+  let r = secureRandom() * TOTAL_WEIGHT;
+  for (const sym of SYMBOLS){ if ((r -= sym.weight) < 0) return sym; }
+  return SYMBOLS[0];
+}
+function evaluateGrid(grid, bet){
+  const winners = new Set();
+  let lineWin = 0;
+
+  for (const line of PAYLINES){
+    const first = grid[0][line[0]];
+    if (!first.pay) continue;
+    let count = 1;
+    while (count < CONFIG.reels && grid[count][line[count]].s === first.s) count++;
+    if (count >= 3){
+      const amount = first.pay[Math.min(count, 5) - 3] * bet;
+      if (amount > 0){
+        lineWin += amount;
+        for (let c = 0; c < count; c++) winners.add(`${c}-${line[c]}`);
+      }
+    }
+  }
+
+  let scatterCount = 0;
+  const scatterCells = [];
+  for (let c = 0; c < CONFIG.reels; c++){
+    for (let r = 0; r < 3; r++){
+      if (grid[c][r].s === CONFIG.scatter.s){
+        scatterCount++;
+        scatterCells.push(`${c}-${r}`);
+      }
+    }
+  }
+  const jackpotWon = scatterCount >= CONFIG.scatter.count;
+  if (jackpotWon) scatterCells.forEach(k => winners.add(k));
+
+  return {lineWin, jackpotWon, winners};
+}
+
+// ---------- UI ----------
+const $ = id => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
+const reelEls = [];
+const cells = [];
+const betBtns = [...document.querySelectorAll(".bet-btn")];
+const spinBtn = $("spin");
+const spinLabel = $("spin-label");
+const restartBtn = $("restart");
+const msgEl = $("msg");
+const cabinetEl = document.querySelector(".cabinet");
+const reelWindowEl = document.querySelector(".reel-window");
+let cellGrid = [];
+
+function createSymbol(key){
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100");
+  svg.setAttribute("class", "symbol-svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const use = document.createElementNS(SVG_NS, "use");
+  use.setAttribute("href", `#sym-${key}`);
+  svg.append(use);
+  return svg;
+}
+
+function setCellFace(cell, sym){
+  const art = SYMBOL_ART[sym.s];
+  const use = cell.querySelector("use");
+  if (use && art){
+    use.setAttribute("href", `#sym-${art.key}`);
+  } else {
+    cell.replaceChildren(createSymbol(art ? art.key : "cherry"));
+  }
+}
+
+function setColumnLabel(el, index, syms){
+  const names = syms.map(sym => SYMBOL_ART[sym.s] ? SYMBOL_ART[sym.s].name : sym.s).join(", ");
+  el.setAttribute("aria-label", `Reel ${index + 1}: ${names}`);
+}
+
+function setMessage(text, tone = "info"){
+  msgEl.textContent = text;
+  msgEl.dataset.tone = tone;
+}
+
+function formatJackpot(value){
+  return value.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+
+function buildReels(){
+  const wrap = $("reels");
+  wrap.replaceChildren();
+  for (let c = 0; c < CONFIG.reels; c++){
+    const col = document.createElement("div");
+    col.className = "line-reel";
+    col.setAttribute("role", "img");
+    const colCells = [];
+    const colSymbols = [];
+    for (let r = 0; r < 3; r++){
+      const cell = document.createElement("div");
+      cell.className = "reel-cell";
+      cell.style.gridRow = String(r + 1);
+      cell.append(createSymbol("cherry"));
+      col.append(cell);
+      colCells.push(cell);
+      colSymbols.push(SYMBOLS[0]);
+    }
+    setColumnLabel(col, c, colSymbols);
+    wrap.append(col);
+    reelEls.push(col);
+    cells.push(colCells);
+  }
+  cellGrid = cells;
+}
+
+function buildPaytable(){
+  const body = $("paytable").querySelector("tbody");
+  body.replaceChildren();
+
+  const scatterArt = SYMBOL_ART[CONFIG.scatter.s];
+  const scatterRow = document.createElement("tr");
+  scatterRow.className = "jackpot-row";
+  const scatterCombo = document.createElement("td");
+  const scatterNote = document.createElement("td");
+  const scatterPay = document.createElement("td");
+  const scatterSet = document.createElement("div");
+  scatterCombo.className = "combo-cell";
+  scatterCombo.setAttribute("aria-label", `${scatterArt.name} scatter`);
+  scatterSet.className = "combo-set single";
+  scatterSet.append(createSymbol(scatterArt.key));
+  scatterCombo.append(scatterSet);
+  scatterNote.className = "scatter-note";
+  scatterNote.colSpan = 2;
+  scatterNote.textContent = `${CONFIG.scatter.count} anywhere`;
+  scatterPay.className = "pay jackpot-pay";
+  scatterPay.textContent = "PROGRESSIVE";
+  scatterRow.append(scatterCombo, scatterNote, scatterPay);
+  body.append(scatterRow);
+
+  SYMBOLS.slice().reverse().filter(sym => sym.pay).forEach(sym => {
+    const row = document.createElement("tr");
+    const combo = document.createElement("td");
+    const art = SYMBOL_ART[sym.s];
+    const comboSet = document.createElement("div");
+    combo.className = "combo-cell";
+    combo.setAttribute("aria-label", `${art.name} line pays`);
+    comboSet.className = "combo-set single";
+    comboSet.append(createSymbol(art.key));
+    combo.append(comboSet);
+    row.append(combo);
+
+    sym.pay.forEach(p => {
+      const pay = document.createElement("td");
+      pay.className = "pay";
+      pay.textContent = `×${p}`;
+      row.append(pay);
+    });
+    body.append(row);
+  });
+}
+
+function buildPaylines(){
+  const wrap = $("paylines");
+  wrap.replaceChildren();
+  PAYLINES.forEach((line, idx) => {
+    const fig = document.createElement("div");
+    fig.className = "payline-figure";
+    const label = document.createElement("span");
+    label.className = "payline-label";
+    label.textContent = `Line ${idx + 1}`;
+    const grid = document.createElement("div");
+    grid.className = "payline-grid";
+    grid.style.gridTemplateColumns = `repeat(${CONFIG.reels}, 8px)`;
+    for (let r = 0; r < 3; r++){
+      for (let c = 0; c < CONFIG.reels; c++){
+        const dot = document.createElement("span");
+        if (line[c] === r) dot.className = "on";
+        grid.append(dot);
+      }
+    }
+    fig.append(label, grid);
+    wrap.append(fig);
+  });
+}
+
+function render(){
+  const bet = BETS[betIdx];
+  $("credits").textContent = credits;
+  $("bet").textContent = bet;
+  $("jackpot").textContent = formatJackpot(jackpot);
+  spinBtn.disabled = spinning || credits < bet;
+  spinLabel.textContent = spinning ? "SPINNING…" : "SPIN";
+  cabinetEl.classList.toggle("is-spinning", spinning);
+
+  betBtns.forEach((btn, i) => {
+    btn.disabled = spinning;
+    btn.setAttribute("aria-pressed", String(i === betIdx));
+  });
+
+  const out = !spinning && credits < BETS[0];
+  restartBtn.hidden = !out;
+
+  if (!spinning){
+    if (out){
+      setMessage("Out of credits. Restart to play again.", "warn");
+    } else if (credits < bet){
+      setMessage(`Not enough credits for a ${bet}-credit bet. Choose a lower bet.`, "warn");
+    }
+  }
+}
+
+function clearHighlights(){
+  for (let c = 0; c < CONFIG.reels; c++){
+    for (let r = 0; r < 3; r++){
+      cells[c][r].classList.remove("win", "dimmed");
+    }
+  }
+}
+
+function animateColumn(el, finalSyms, duration, index){
+  return new Promise(resolve => {
+    const colCells = cells[index];
+    const t0 = performance.now();
+    el.classList.add("spinning");
+
+    (function tick(now){
+      if (now - t0 < duration){
+        for (let r = 0; r < 3; r++) setCellFace(colCells[r], pickSymbol());
+        setTimeout(() => requestAnimationFrame(tick), 55);
+      } else {
+        for (let r = 0; r < 3; r++) setCellFace(colCells[r], finalSyms[r]);
+        el.classList.remove("spinning");
+        setColumnLabel(el, index, finalSyms);
+        sound.reelStop(index);
+        resolve();
+      }
+    })(t0);
+  });
+}
+
+async function spin(){
+  const bet = BETS[betIdx];
+  if (spinning || credits < bet) return;
+
+  spinning = true;
+  credits -= bet;
+  jackpot += bet * CONFIG.jackpotRate;
+  setMessage("Spinning…", "info");
+  clearHighlights();
+  reelWindowEl.classList.remove("winning");
+  sound.spinStart();
+  render();
+
+  const grid = Array.from({length: CONFIG.reels}, () => [pickSymbol(), pickSymbol(), pickSymbol()]);
+  await Promise.all(reelEls.map((el, c) => animateColumn(el, grid[c], 800 + c * 220, c)));
+
+  const outcome = evaluateGrid(grid, bet);
+  let total = outcome.lineWin;
+  let jackpotAward = 0;
+
+  if (outcome.jackpotWon){
+    jackpotAward = Math.floor(jackpot);
+    jackpot = CONFIG.jackpotSeed;
+    total += jackpotAward;
+  }
+
+  spinning = false;
+
+  if (total > 0){
+    credits += total;
+    for (let c = 0; c < CONFIG.reels; c++){
+      for (let r = 0; r < 3; r++){
+        const key = `${c}-${r}`;
+        cells[c][r].classList.toggle("win", outcome.winners.has(key));
+        cells[c][r].classList.toggle("dimmed", !outcome.winners.has(key));
+      }
+    }
+    reelWindowEl.classList.add("winning");
+
+    const word = total === 1 ? "credit" : "credits";
+    if (outcome.jackpotWon){
+      sound.jackpot();
+      setMessage(`Progressive jackpot! You win ${total} ${word}!`, "win");
+    } else {
+      sound.win();
+      setMessage(`You win ${total} ${word}!`, "win");
+    }
+    render();
+  } else {
+    render();
+    if (credits < BETS[0]) sound.outOfCredits();
+    if (credits >= BETS[0] && credits >= bet) setMessage("No win this spin.", "lose");
+  }
+}
+
+function restart(){
+  if (spinning) return;
+  credits = 500;
+  betIdx = 0;
+  reelWindowEl.classList.remove("winning");
+  clearHighlights();
+  for (let c = 0; c < CONFIG.reels; c++){
+    const syms = [SYMBOLS[0], SYMBOLS[0], SYMBOLS[0]];
+    for (let r = 0; r < 3; r++) setCellFace(cells[c][r], syms[r]);
+    setColumnLabel(reelEls[c], c, syms);
+    reelEls[c].classList.remove("spinning");
+  }
+  setMessage("Fresh start — 500 play credits.", "info");
+  render();
+}
+
+document.addEventListener("pointerdown", () => sound.unlock(), {capture: true, passive: true});
+document.addEventListener("keydown", () => sound.unlock(), {capture: true});
+document.addEventListener("click", e => {
+  const btn = e.target && e.target.closest ? e.target.closest("button, a") : null;
+  if (!btn) return;
+  if (btn.tagName === "BUTTON" && btn.disabled) return;
+  sound.unlock();
+  sound.click();
+}, true);
+
+spinBtn.addEventListener("click", spin);
+restartBtn.addEventListener("click", restart);
+
+betBtns.forEach((btn, i) => {
+  btn.addEventListener("click", () => {
+    if (spinning) return;
+    betIdx = i;
+    setMessage("Tap SPIN or press Space to play.", "info");
+    render();
+  });
+});
+
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space" || e.repeat) return;
+  e.preventDefault();
+  if (spinning) return;
+  sound.unlock();
+  sound.click();
+  if (credits < BETS[0]) restart();
+  else spin();
+});
+
+buildReels();
+buildPaytable();
+buildPaylines();
+render();
+if (!msgEl.textContent) setMessage("Tap SPIN or press Space to play.", "info");
+</script>
+</body>
+</html>
